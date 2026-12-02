@@ -19,6 +19,9 @@ No hace falta saber programar. Le hablas a Claude como a un compañero de oficin
 | **preparar-videollamada** | Después del triaje, prepara la videollamada (o la visita de captación) con el propietario según su perfil (lleva meses sin vender, vende para comprar otra, herencia, separación, primera vez o inversor). Le das el link del portal o las fotos, el plano si lo hay, tus notas y los testigos, y te hace una sola presentación de scroll: su casa y sus fotos, el plano 3D amueblable, el plan de marketing con diagramas (pilares, embudo y calendario de 90 días), cómo se verá en el portal y en redes, y la valoración con el precio de salida, el mapa 3D de los testigos y la notaría. Trae una casa de ejemplo completa en `skills/preparar-videollamada/ejemplos/casa-ejemplo/`. Además, la imagen y el mensaje para WhatsApp y la chuleta con las preguntas y las objeciones de ese perfil. | «Prepara la videollamada con Carmen y Luis: estas son mis notas del triaje, el link de Idealista y los testigos» |
 | **equipo-inmobiliario** | Para encargos grandes: Claude dirige un equipo (estratega, revisor y los especialistas que hagan falta: analista de mercado, copywriter, diseñador, community manager, captación…) que trabaja en paralelo, te consulta solo lo importante y te entrega todo en una carpeta con un informe. | «Prepara la captación de este piso» · «Monta mi plan de contenidos del mes» |
 
+| **editar-video** | Edita tus vídeos a cámara: quita silencios, fallos y coletillas, deja la toma buena, pone subtítulos con tu marca y saca reels verticales de un vídeo largo. Aprende tu estilo: lo que te gusta lo apunta para el siguiente. Necesita Claude Code (procesa el vídeo en tu ordenador). | «Edita este vídeo y quítale los silencios» · «Sácame 5 reels de esta clase» · «Edítalo como este reel» |
+| **tomas-de-recurso** | Revisa tu carpeta de vídeos (del ordenador o de Google Drive para escritorio), hace un catálogo con miniaturas, etiqueta cada toma por tema y calidad, encuentra duplicados y tomas inservibles y, solo si le dices que sí, la ordena en carpetas (sin borrar nada y con opción de deshacer). Después elige la mejor toma para cada frase de tu vídeo y la pone encima. | «Ordena mis vídeos del Drive» · «¿Qué tomas tengo de la cocina?» · «Ponme tomas de recurso en este vídeo» |
+| **sol-y-sombra** | A partir del plano de la vivienda (el mismo de plano-3d), una web donde el sol avanza por la casa según la ubicación y la orientación reales: por dónde entra a cada hora, horas de sol de cada estancia y terraza en verano e invierno y un vídeo para mandárselo al comprador. | «¿Cuántas horas de sol tiene este ático?» · «Hazme el simulador de sol de este piso» |
 
 ---
 
@@ -55,7 +58,7 @@ Los nombres de los menús pueden cambiar con las actualizaciones de Claude: si n
 
 Se abrirá el panel de plugins: confirma la instalación. Si te lo pide, ejecuta `/reload-plugins` o cierra y vuelve a abrir Claude Code. Listo.
 
-> **¿Solo quieres una skill?** Instala por separado `mi-marca`, `presentacion-scroll`, `plano-3d`, `edificio-interactivo`, `copywriter-inmobiliario`, `informe-valoracion`, `preparar-videollamada` o `equipo-inmobiliario`, por ejemplo:
+> **¿Solo quieres una skill?** Instala por separado `mi-marca`, `presentacion-scroll`, `plano-3d`, `edificio-interactivo`, `copywriter-inmobiliario`, `informe-valoracion`, `preparar-videollamada`, `equipo-inmobiliario`, `editar-video`, `tomas-de-recurso` o `sol-y-sombra`, por ejemplo:
 > `/plugin install copywriter-inmobiliario@skills-agente-inmobiliario`
 > (No instales a la vez el pack completo y skills sueltas: las tendrías repetidas.)
 
