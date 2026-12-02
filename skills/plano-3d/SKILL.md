@@ -10,6 +10,7 @@ altura), que gira sola, se acerca con la rueda o con dos dedos y se amuebla con 
 Funciona en ordenador y en móvil, sin instalar nada y sin pagar nada: usa three.js desde un CDN con versión fija.
 
 > **¿Un edificio de obra nueva con varias viviendas?** Usa la skill `edificio-interactivo`: la fachada con cada planta clicable, varias tipologías y 6 estilos de muebles (nórdico, moderno, japandi, art déco, mediterráneo) con su mismo formato de trazado. Su motor (`plantilla/motor3d.js`) sirve también para una casa suelta si quieres esos estilos o la piscina, la isla de cocina o las tumbonas.
+> **¿El comprador pregunta por el sol?** Con el mismo trazado (`plano-data.js`), la skill `sol-y-sombra` simula por dónde entra el sol a cada hora y cuántas horas de sol tiene cada estancia.
 
 ## Archivos
 | Archivo | Qué es |
