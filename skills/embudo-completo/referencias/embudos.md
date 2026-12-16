@@ -2,6 +2,15 @@
 
 Todos acaban igual: **llamada corta → videollamada con la valoración y el plan → exclusiva**. Lo que cambia es cómo llega el propietario hasta la llamada.
 
+
+## Primero, lo que ya trae la RIC
+
+La RIC hace sola el valorador y la página «Hablemos» (la que se ve tras el formulario instantáneo). Si al agente le valen como salen, no hace falta landing: de esta skill coge el ángulo, los anuncios, los textos de esas páginas, el seguimiento, los emails y la videollamada. La landing a medida (en zip) es para lo que la RIC no cubre:
+- una landing de registro propia, con su formulario (con el formulario de la RIC o uno que la RIC recoja: ver [piezas/landing.md](piezas/landing.md));
+- una «Hablemos» con vídeo u otro diseño;
+- la landing con vídeo antes del valorador (el de la clase);
+- cualquier embudo que la RIC no tenga (una charla, una guía, herencias…).
+
 ## Resumen para enseñar al agente
 
 | Embudo | Qué ve el propietario | Leads | Calidad | Montarlo |

@@ -237,9 +237,11 @@
     <h2 class="h2">[La promesa otra vez.] <em>[Cierre.]</em></h2>
     <a class="btn" data-cta href="#">[Llamada a la acción del brief]</a>
 
-    <div class="solo-formulario">
-      <!-- La RIC recoge este formulario al subir el zip (necesita teléfono o email). -->
-      <form class="form" id="formulario" novalidate>
+    <div class="solo-formulario" id="formulario">
+      <!-- Con la RIC, mejor su formulario: RIC → Embudos → Formularios → «Copiar para mi IA» y pega
+           su código EN LUGAR de este <form> (sin tocar data-aio-form ni los name). Si dejas este,
+           la RIC lo recoge al subir el zip: tiene que llevar teléfono o email y no enviar a ningún sitio. -->
+      <form class="form" novalidate>
         <label>Nombre <input type="text" name="nombre" autocomplete="name" required></label>
         <label>Teléfono <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required></label>
         <span class="error" data-error="telefono">Pon un teléfono para que pueda llamarte.</span>
@@ -306,16 +308,15 @@
   }
 
   /* 3 · Formulario: errores en el campo, sin avisos flotantes */
-  var f = document.getElementById("formulario");
+  var f = document.querySelector(".solo-formulario form:not([data-aio-form])"); /* el de la RIC se gestiona solo */
   if (MODO === "formulario" && f) f.addEventListener("submit", function (e) {
     e.preventDefault();
     var tel = f.telefono.value.replace(/\D/g, ""), ok = true;
     f.querySelector('[data-error="telefono"]').style.display = tel.length < 9 ? (ok = false, "block") : "none";
     f.querySelector('[data-error="privacidad"]').style.display = !f.privacidad.checked ? (ok = false, "block") : "none";
     if (!ok) return;
-    /* La RIC copia lo enviado en cualquier <form> al subir el zip. Si no usas la RIC,
-       envía aquí los datos a tu herramienta (fetch a su dirección). */
-    if (window.aioLead) { try { window.aioLead({ nombre: f.nombre.value, telefono: f.telefono.value, email: f.email.value }); } catch (x) {} }
+    /* La RIC recoge sola lo que se envía en este <form>: no llames a nada más o el lead llega dos veces.
+       Si no usas la RIC, envía aquí los datos a tu herramienta (fetch a su dirección). */
     f.querySelectorAll("label, button, .error").forEach(function (n) { n.style.display = "none"; });
     document.getElementById("ok-wa").href = "https://wa.me/" + WHATSAPP.replace(/\D/g, "") + "?text=" + encodeURIComponent(MENSAJE_WA);
     document.getElementById("ok").style.display = "block";
