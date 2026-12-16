@@ -51,6 +51,8 @@ Lee [referencias/embudos.md](referencias/embudos.md) y pregunta, juntas y solo l
    - **Valorador**: el propietario deja la dirección y las características; buen equilibrio.
    - **Landing de registro**: landing propia con formulario; para un ángulo que hay que explicar.
    - **Landing con vídeo → valorador** (el de la clase): el más completo; los leads llegan sabiendo cómo trabaja.
+
+   **Antes de hacer páginas, mira si le vale lo que ya trae la RIC.** El valorador y la página «Hablemos» los hace la RIC sola: si le gustan como salen, no hay landing que hacer y de esta skill coge el ángulo, los anuncios, el seguimiento, los emails y la videollamada. La landing se hace aquí (y se sube en zip) solo cuando la RIC no lo cubre: una landing de registro propia, una «Hablemos» con vídeo, la landing con vídeo antes del valorador, otro diseño o un embudo que la RIC no tiene. Díselo así y no le hagas una landing que no necesita.
 2. **Su zona:** dónde capta (ciudad, barrios o «toda España»). La zona va en la segmentación y, si quiere, en una línea pequeña: nunca como gancho principal si trabaja en toda España.
 3. **Cómo trabaja:** qué hace de verdad para vender una casa (fotos profesionales, tour virtual, plano 3D, web propia de la casa, publicidad a compradores, red de agentes, home staging…), si pide exclusiva, cómo cobra (solo para la videollamada) y si la valoración es gratis y sin compromiso.
 4. **Qué puede demostrar:** cifras propias (años, casas vendidas, días medios de venta), casos con permiso del cliente, reseñas reales. Si no tiene, no pasa nada: el embudo se hace sin ellas.

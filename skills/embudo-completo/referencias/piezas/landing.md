@@ -42,6 +42,17 @@ portada → franja de datos (solo los del brief) → cómo trabajamos en 3 pasos
 - Sin cifras fuera del brief. Sin testimonios inventados (la sección no sale si no hay reales).
 - Ejemplo real de la clase: H1 «Valora tu casa con el plan para *venderla al precio más alto*.» · Sub: «Tu casa no tiene un precio. Tiene el precio al que puedes venderla.» · Botón «Empieza por valorar tu casa» · «Gratis y sin compromiso».
 
+## Si la landing lleva formulario (embudo 3 o cualquier otro con formulario)
+
+La RIC recoge el formulario de una landing subida en zip, pero solo si cumple sus reglas. Dos caminos:
+
+1. **El formulario de la RIC (recomendado).** El agente lo crea en RIC → Embudos → **Formularios** (elige las preguntas, a qué pipeline va, el botón y el mensaje de gracias) y pulsa «Copiar para mi IA». Te pega ese código: va **tal cual** en lugar del `<form>` de la plantilla. Puedes cambiarle el diseño para que encaje, pero nunca el `data-aio-form`, los `name`, el párrafo `data-aio-gracias` ni los textos de privacidad (son obligatorios). Si quiere otra pregunta, la añade en la RIC y te pasa el código nuevo. Al subir el zip sale «Formulario reconocido».
+2. **El de la plantilla (o uno tuyo).** Tiene que ser una etiqueta `<form>` con `name="nombre"`, `name="telefono"` (`type="tel"`) y `name="email"` (`type="email"`), cada campo con su `<label>`, botón `type="submit"`, **sin `action` ni Formspree ni Google Forms ni JavaScript que envíe** (de eso se encarga la RIC) y que al enviar no recargue la página. Sin teléfono ni email, la RIC no crea el contacto. Al subirlo, la RIC lo detecta y ofrece «Guardarlo como formulario» para elegir su pipeline.
+
+En los dos casos: **sin pie legal ni política de privacidad propios**, porque los añade la RIC en el paso «Pie legal». Y prueba de verdad: envía el formulario con tus datos y mira que el contacto aparece en la RIC.
+
+Si no hay formulario (el embudo 4, que manda al valorador), en el paso «Formulario» de la RIC se elige «Sin formulario».
+
 ## Revisar y empaquetar
 
 1. Sirve la carpeta (`python3 -m http.server 8000 --directory landing`) y mírala a **375 px** y en escritorio, con la vista de móvil del navegador (en Chrome: clic derecho → Inspeccionar → icono del móvil) o en un móvil de verdad. **No te fíes de una captura de Chrome sin ventana a 375 px**: no baja de unos 500 px de ancho y parece que todo se sale cuando no es así. Comprueba: primera pantalla del móvil = H1 + sub + botón y nada encima; nada se sale por los lados; el vídeo arranca; el botón fijo del móvil aparece al bajar.

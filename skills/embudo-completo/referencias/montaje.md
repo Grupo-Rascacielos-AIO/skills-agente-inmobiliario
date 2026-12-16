@@ -26,7 +26,8 @@ El orden importa: **de atrás hacia delante**. Primero lo que recibe al lead (va
 
 **Landing** (embudos 3 y 4):
 - [ ] Vídeo puesto en `landing/video/vsl.mp4` (o enlace de YouTube) y zip rehecho.
-- [ ] RIC → Embudos → Crear embudo → **Subir .zip**: elegir `landing/landing.zip` → dirección → formulario (embudo 3: «el mío», el de la landing; embudo 4: sin formulario) → pie legal → Publicar.
+- [ ] Si la landing lleva formulario y vas a usar el de la RIC: créalo antes en RIC → Embudos → **Formularios** y pásale a Claude su código («Copiar para mi IA») para meterlo en la landing.
+- [ ] RIC → Embudos → Crear embudo → **Subir .zip**: elegir `landing/landing.zip` → dirección → formulario («El de mi página» si la landing lo lleva: tiene que salir «Formulario reconocido» o «Guardarlo como formulario»; «Añadir el vuestro» si quiere el de la RIC sin tocar la landing; «Sin formulario» en el embudo 4) → pie legal → Publicar.
 - [ ] Abrir la dirección publicada en el móvil: primera pantalla = promesa + subpromesa + botón; el botón lleva al valorador.
 
 ## 3. Las conexiones
