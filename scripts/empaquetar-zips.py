@@ -19,6 +19,7 @@ CORTAS = {
     "equipo-inmobiliario": "Organiza un equipo de especialistas (estratega, copy, diseño, mercado, revisor) para tareas grandes del negocio. «Prepara la captación de este piso con el equipo».",
     "editar-video": "Quita silencios, fallos y coletillas de tus vídeos a cámara, pone subtítulos con tu marca y saca reels verticales de un vídeo largo. «Edita este vídeo».",
     "tomas-de-recurso": "Revisa tus vídeos del ordenador o del Drive, los etiqueta por tema y calidad, los ordena sin borrar nada y pone la mejor toma encima de tus vídeos. «Ordena mis vídeos del Drive».",
+    "embudo-completo": "Monta tu embudo de captación completo con Claude: brief, anuncios, landing en zip para la RIC, vídeo, WhatsApp, emails, videollamada y campaña de Meta. «Monta mi embudo».",
     "sol-y-sombra": "Simula el sol de una vivienda a partir de su plano: por dónde entra hora a hora, horas de sol por estancia y vídeo para el comprador. «¿Cuántas horas de sol tiene este ático?».",
 }
 FUERA = {".DS_Store", "_capturas", "node_modules", "CONTRATO-UNIFICACION.md"}

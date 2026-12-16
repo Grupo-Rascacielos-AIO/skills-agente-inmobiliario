@@ -1,6 +1,6 @@
 {
   "name": "skills-agente-inmobiliario",
-  "description": "Skills de Claude Code para agentes inmobiliarios: tu marca, presentaciones, la videollamada con el propietario, la propuesta en la videollamada, planos 3D, edificios interactivos de obra nueva, copywriting, informe de valoración, un equipo de agentes que trabaja en paralelo, edición de vídeo, tomas de recurso y simulador de sol.",
+  "description": "Skills de Claude Code para agentes inmobiliarios: tu marca, presentaciones, la videollamada con el propietario, la propuesta en la videollamada, tu embudo de captación completo, planos 3D, edificios interactivos de obra nueva, copywriting, informe de valoración, un equipo de agentes que trabaja en paralelo, edición de vídeo, tomas de recurso y simulador de sol.",
   "owner": {
     "name": "Skills Agente Inmobiliario"
   },
@@ -10,7 +10,7 @@
       "displayName": "Agente inmobiliario (pack completo)",
       "source": "./",
       "description": "Todas las skills del repositorio en un solo plugin. La opción recomendada.",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "category": "inmobiliaria",
       "tags": [
         "inmobiliaria",
@@ -107,6 +107,16 @@
         "./skills/propuesta-propietario"
       ],
       "description": "La propuesta de venta que compartes en la videollamada después del puente: lo hablado, tu pitch, la valoración sin precio con enlace, el plan, los anuncios, el embudo y los honorarios tras un botón, con guion oculto.",
+      "version": "1.0.0",
+      "category": "inmobiliaria"
+    },
+    {
+      "name": "embudo-completo",
+      "source": "./",
+      "skills": [
+        "./skills/embudo-completo"
+      ],
+      "description": "Monta tu embudo de captación de propietarios entero, de la idea a la campaña de Meta: brief, anuncios, landing en zip para la RIC, guion del vídeo, WhatsApp y seguimiento, emails y presentación de la videollamada, con una conversación por pieza.",
       "version": "1.0.0",
       "category": "inmobiliaria"
     },
