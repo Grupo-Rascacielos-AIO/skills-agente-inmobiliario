@@ -33,6 +33,9 @@ Los textos se escriben directamente en el HTML (cada sección lleva un comentari
 
 Corta si el agente quiere algo más corto: portada + vídeo + cómo empieza + cierre ya funciona.
 
+**Versión larga (la que se quedó en la clase).** Guille pidió una landing de ventas larga y quedó así, con un eje que lo ordena todo: «Primero, el precio. Después, la estrategia para llegar a él. Un precio sin estrategia es solo un deseo.»
+portada → franja de datos (solo los del brief) → cómo trabajamos en 3 pasos (precio → estrategia → lanzamiento) → el problema con un gráfico sencillo de bajadas de precio en el portal → las piezas del plan, cada una con su ejemplo visual real → la cifra del brief, si la hay → tabla «el sistema de siempre / un lanzamiento» → cómo empieza → quién soy → preguntas → cierre. Úsala si el agente tiene ejemplos visuales reales; sin ellos, la corta.
+
 ## Copy
 - H1 = la promesa del brief, tal cual o recortada (≤ 14 palabras; si la promesa es más larga, el H1 lleva lo esencial y la subpromesa el resto). Subpromesa: 1-2 frases con el ángulo.
 - Botón = la llamada a la acción del brief, igual en todos los botones.

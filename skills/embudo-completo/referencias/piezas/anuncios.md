@@ -58,6 +58,8 @@ Las cinco de la plantilla [plantillas/anuncios/disenos.html](../../plantillas/an
 4. **Las piezas desplegadas**: un móvil con la web de una casa y alrededor las piezas del método con rótulos.
 5. **Lista de pasos**: el método en 3-4 pasos numerados, grande.
 
+En la clase se descartó una conversación de WhatsApp dibujada («no funciona»). El anuncio que enseña la landing en el móvil se rehízo cuando la landing ya tenía el vídeo: no publiques una captura con «Vídeo en preparación».
+
 Reglas de diseño:
 - Lo más grande es el gancho, no el logo. Sin barra de marca arriba.
 - Fotos reales del agente o de sus casas. Si no tiene, diseños de solo tipografía (1 y 5). **No generes con IA personas que parezcan el agente ni casas que no existen** presentadas como suyas.
