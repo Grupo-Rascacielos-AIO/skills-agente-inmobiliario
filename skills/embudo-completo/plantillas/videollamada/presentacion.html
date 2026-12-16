@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan de venta de tu casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   DATOS DE LA PRESENTACIÓN
+   - marca, plan, calendario, exclusiva y guion: se rellenan UNA vez para el embudo.
+   - casa, valoracion y precio: cambian con cada propietario. Se rellenan aquí
+     o en la videollamada con la tecla E (se guardan en este navegador).
+   Ninguna cifra inventada: si no la tienes, deja "" y la pantalla lo dice.
+   ===================================================================== */
+const DATOS = {
+  marca: {
+    nombre: "[Tu nombre]", agencia: "[Tu agencia]", telefono: "[Teléfono]",
+    principal: "#1F2A37", acento: "#B5523B", claro: "#F6F3EE",
+    titulos: "Newsreader", texto: "Hanken Grotesk", logo: "",
+  },
+  angulo: {
+    frase: "Tu casa no tiene un precio. *Tiene el precio al que puedes venderla.*",
+    siempre: "Portal y cartel", siempre_texto: "La vendes al precio que salga.",
+    plan: "Con un plan", plan_texto: "La lanzas para que la vean los compradores que la buscan.",
+  },
+  // Las piezas del plan, con los nombres del BRIEF.md. Solo lo que haces de verdad.
+  // imagen: opcional, un ejemplo real tuyo (se marca solo como «Ejemplo de otra vivienda»).
+  plan: [
+    { titulo: "[Pieza 1]", texto: "[Para qué le sirve al propietario.]", imagen: "" },
+    { titulo: "[Pieza 2]", texto: "[…]", imagen: "" },
+    { titulo: "[Pieza 3]", texto: "[…]", imagen: "" },
+    { titulo: "[Pieza 4]", texto: "[…]", imagen: "" },
+    { titulo: "[Pieza 5]", texto: "[…]", imagen: "" },
+    { titulo: "[Pieza 6]", texto: "[…]", imagen: "" },
+  ],
+  calendario: [
+    { cuando: "Semana 1", que: "[Fotos, tour y plano]" },
+    { cuando: "Semana 2", que: "[Su web y los anuncios]" },
+    { cuando: "Semanas 3-6", que: "[Visitas de compradores que ya la han visto]" },
+    { cuando: "Después", que: "[Ofertas y negociación]" },
+  ],
+  exclusiva: {
+    que_es: "[Qué es la exclusiva, en una frase, como la explicas tú.]",
+    ganas: ["[Lo que gana el propietario 1]", "[2]", "[3]"],
+    honorarios: "[Cómo cobras, tal cual lo dices tú. Si no quieres que salga en pantalla, déjalo vacío.]",
+    duracion: "[Duración del encargo]",
+  },
+  siguiente: "[Un solo paso fácil: elegimos el día de las fotos.]",
+  // Lo que cambia con cada propietario (tecla E)
+  casa: { propietarios: "Laura y Pablo", direccion: "Calle Ejemplo 12, 3.º B", ciudad: "[Ciudad]", tipo: "Piso", m2: "92", habitaciones: "3", banos: "2", planta: "3.ª con ascensor", estado: "Para entrar a vivir", motivo: "Venden para comprar una casa más grande." },
+  valoracion: { desde: "", hasta: "", testigos: "" },   // ej. desde "310.000", hasta "335.000", testigos "8 ventas en 500 m"
+  precio: { siempre: "", plan: "" },                     // el precio «como siempre» y el objetivo con el plan, en €
+  // Guion por pantalla (tecla G). Solo para ensayar o con la ventana sin compartir.
+  guion: {
+    portada: "Saluda, confirma quién está y cuánto tiempo tienen (30-40 min). «Os enseño vuestra valoración y el plan para venderla.»",
+    casa: "Repasa sus datos y por qué venden con sus palabras. Pregunta si falta algo.",
+    valoracion: "Explica de dónde sale la horquilla (testigos de la zona). Deja que reaccionen.",
+    precio: "El giro: el precio depende de cómo se lance la casa. Pregunta: «¿Con cuál os quedáis?»",
+    plan: "Una pieza cada vez, con un ejemplo si lo tienes. Pregunta qué les parece más útil.",
+    calendario: "Sin prometer plazos: lo que pasa cada semana.",
+    exclusiva: "Qué es, qué ganan y cómo cobras. Responde dudas antes de pasar.",
+    siguiente: "Un solo paso y una fecha. «¿Os viene bien el martes para las fotos?»",
+  },
+};
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  body { font-family: var(--texto), system-ui, sans-serif; color: var(--principal); }
+  .pant { position: absolute; inset: 0; display: none; padding: 6vh 7vw; background: var(--claro); }
+  .pant.on { display: flex; flex-direction: column; justify-content: center; animation: ent .35s ease; }
+  @keyframes ent { from { opacity: 0; transform: translateY(12px); } }
+  .osc { background: var(--principal); color: #fff; }
+  h1, h2 { font-family: var(--titulos), Georgia, serif; font-weight: 600; line-height: 1.04; letter-spacing: -.01em; }
+  h1 { font-size: clamp(40px, 6.4vw, 96px); } h2 { font-size: clamp(30px, 4.4vw, 64px); max-width: 22em; }
+  em { font-style: italic; font-weight: 500; color: var(--acento); } .osc em { color: #fff; opacity: .8; }
+  .sub { font-size: clamp(16px, 1.6vw, 24px); opacity: .7; margin-top: 2vh; }
+  .rej { display: grid; gap: 2vh 2vw; margin-top: 5vh; }
+  .ficha { grid-template-columns: repeat(4, 1fr); }
+  .dato { border-top: 2px solid currentColor; padding-top: 1.2vh; }
+  .dato small { display: block; font-size: clamp(11px, .95vw, 15px); opacity: .6; text-transform: uppercase; letter-spacing: .06em; }
+  .dato b { font-size: clamp(20px, 2.2vw, 34px); font-weight: 700; }
+  .motivo { margin-top: 5vh; font: italic 500 clamp(20px, 2.2vw, 34px) var(--titulos); max-width: 30em; }
+  .cifra { font: 700 clamp(44px, 7vw, 110px)/1 var(--titulos); color: var(--acento); margin-top: 4vh; }
+  .pend { font-size: clamp(16px, 1.6vw, 22px); background: rgba(0,0,0,.06); padding: 1.4vh 1.4vw; border-radius: 12px; display: inline-block; margin-top: 3vh; }
+  .osc .pend { background: rgba(255,255,255,.1); }
+  .aviso { font-size: clamp(11px, .9vw, 14px); opacity: .55; margin-top: 3vh; }
+  .dos { grid-template-columns: 1fr 1fr; }
+  .col { border-radius: 20px; padding: 4vh 2.4vw; }
+  .col.mal { background: rgba(255,255,255,.07); } .col.bien { background: var(--claro); color: var(--principal); }
+  .col h3 { font-size: clamp(18px, 1.8vw, 28px); text-transform: uppercase; letter-spacing: .06em; }
+  .col p { font-size: clamp(15px, 1.4vw, 21px); opacity: .75; margin-top: 1vh; }
+  .col .cifra { font-size: clamp(34px, 4.6vw, 72px); }
+  .col.mal .cifra { color: #fff; opacity: .6; }
+  .dif { margin-top: 3vh; font-size: clamp(16px, 1.6vw, 24px); }
+  .piezas { grid-template-columns: repeat(3, 1fr); }
+  .pz { background: #fff; border-radius: 18px; padding: 3vh 1.6vw; border: 1px solid rgba(0,0,0,.08); }
+  .pz .n { color: var(--acento); font-weight: 800; }
+  .pz h3 { font: 600 clamp(18px, 1.9vw, 30px) var(--titulos); margin: .6vh 0; }
+  .pz p { font-size: clamp(13px, 1.15vw, 18px); opacity: .7; }
+  .pz img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; margin-top: 1.4vh; }
+  .pz .ej { font-size: 11px; opacity: .55; margin-top: .4vh; }
+  .linea { grid-template-columns: repeat(4, 1fr); }
+  .paso { border-left: 4px solid var(--acento); padding-left: 1.2vw; }
+  .paso small { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--acento); }
+  .paso p { font-size: clamp(16px, 1.6vw, 24px); margin-top: .8vh; }
+  ul.check { list-style: none; margin-top: 3vh; display: grid; gap: 1.4vh; }
+  ul.check li { font-size: clamp(16px, 1.7vw, 26px); padding-left: 2.2em; position: relative; }
+  ul.check li::before { content: "✓"; position: absolute; left: 0; color: var(--acento); font-weight: 800; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.2vh 2vw; font-size: 13px; color: rgba(127,127,127,.9); z-index: 5; pointer-events: none; }
+  .ejemplo { position: fixed; top: 12px; right: 14px; background: #ffcc00; color: #000; font: 700 12px system-ui; padding: 6px 10px; border-radius: 6px; z-index: 6; }
+  .guion { position: fixed; left: 2vw; right: 2vw; bottom: 5vh; background: rgba(0,0,0,.85); color: #fff; padding: 2vh 2vw; border-radius: 12px; font: 16px/1.45 system-ui; z-index: 7; display: none; }
+  .panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #fff; color: #111; z-index: 8; padding: 20px; overflow: auto; display: none; font: 14px system-ui; box-shadow: -10px 0 40px rgba(0,0,0,.4); }
+  .panel h4 { margin: 14px 0 6px; } .panel label { display: grid; gap: 3px; margin-bottom: 8px; }
+  .panel input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: 14px system-ui; }
+  .panel button { padding: 10px 14px; border: 0; border-radius: 8px; background: #111; color: #fff; font-weight: 700; cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="barra"><span id="b-izq"></span><span>← → avanzar · E datos · G guion · F pantalla completa</span><span id="b-der"></span></div>
+<div class="guion" id="guion"></div>
+<div class="panel" id="panel"></div>
+
+<script>
+(function () {
+  var D = DATOS, M = D.marca, r = document.documentElement.style;
+  r.setProperty("--principal", M.principal); r.setProperty("--acento", M.acento); r.setProperty("--claro", M.claro);
+  r.setProperty("--titulos", '"' + M.titulos + '"'); r.setProperty("--texto", '"' + M.texto + '"');
+
+  var CLAVE = "presentacion-embudo:" + location.pathname, guardado = null;
+  try { guardado = JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) {}
+  if (guardado) { D.casa = guardado.casa; D.valoracion = guardado.valoracion; D.precio = guardado.precio; }
+
+  function e(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*([^*]+)\*/g, "<em>$1</em>"); }
+  function euros(t) { return t ? e(t) + " €" : ""; }
+  function num(t) { return parseFloat(String(t || "").replace(/\./g, "").replace(",", ".")) || 0; }
+  function falta(t) { return '<span class="pend">' + t + "</span>"; }
+
+  function pantallas() {
+    var c = D.casa, v = D.valoracion, p = D.precio, dif = num(p.plan) - num(p.siempre);
+    return [
+      ["portada", "osc", "<h1>Plan de venta de " + (c.tipo ? "vuestro " + e(c.tipo.toLowerCase()) : "vuestra casa") + ".</h1>" +
+        '<p class="sub">' + e(c.direccion) + (c.ciudad ? " · " + e(c.ciudad) : "") + "</p>" +
+        '<p class="sub" style="margin-top:6vh">' + e(M.nombre) + " · " + e(M.agencia) + "</p>"],
+      ["casa", "", "<h2>Vuestra casa.</h2>" +
+        '<div class="rej ficha">' + [["Tipo", c.tipo], ["Superficie", c.m2 ? c.m2 + " m²" : ""], ["Habitaciones", c.habitaciones], ["Baños", c.banos], ["Planta", c.planta], ["Estado", c.estado], ["Ciudad", c.ciudad], ["Propietarios", c.propietarios]]
+          .map(function (x) { return '<div class="dato"><small>' + x[0] + "</small><b>" + (e(x[1]) || "—") + "</b></div>"; }).join("") + "</div>" +
+        (c.motivo ? '<p class="motivo">«' + e(c.motivo) + "»</p>" : "")],
+      ["valoracion", "osc", "<h2>Lo que vale vuestra casa <em>hoy.</em></h2>" +
+        (v.desde && v.hasta ? '<div class="cifra" style="color:#fff">' + euros(v.desde) + " – " + euros(v.hasta) + "</div>" +
+          (v.testigos ? '<p class="sub">Calculado con ' + e(v.testigos) + ".</p>" : "")
+          : falta("Pulsa E y pon la horquilla de la valoración")) +
+        '<p class="aviso">Estimación orientativa de mercado. No es una tasación.</p>'],
+      ["precio", "osc", "<h2>" + e(D.angulo.frase) + "</h2>" +
+        '<div class="rej dos">' +
+        '<div class="col mal"><h3>' + e(D.angulo.siempre) + "</h3><p>" + e(D.angulo.siempre_texto) + '</p><div class="cifra">' + (euros(p.siempre) || "—") + "</div></div>" +
+        '<div class="col bien"><h3>' + e(D.angulo.plan) + "</h3><p>" + e(D.angulo.plan_texto) + '</p><div class="cifra">' + (euros(p.plan) || "—") + "</div></div></div>" +
+        (dif > 0 ? '<p class="dif">Diferencia: <b>' + dif.toLocaleString("es-ES") + " €</b></p>" : (p.siempre && p.plan ? "" : falta("Pulsa E y pon los dos precios")))],
+      ["plan", "", "<h2>El plan para <em>vender vuestra casa.</em></h2>" +
+        '<div class="rej piezas">' + D.plan.map(function (z, i) {
+          return '<div class="pz"><div class="n">' + String(i + 1).padStart(2, "0") + "</div><h3>" + e(z.titulo) + "</h3><p>" + e(z.texto) + "</p>" +
+            (z.imagen ? '<img src="' + z.imagen + '" alt=""><div class="ej">Ejemplo de otra vivienda</div>' : "") + "</div>";
+        }).join("") + "</div>"],
+      ["calendario", "", "<h2>Las primeras <em>semanas.</em></h2>" +
+        '<div class="rej linea">' + D.calendario.map(function (x) { return '<div class="paso"><small>' + e(x.cuando) + "</small><p>" + e(x.que) + "</p></div>"; }).join("") + "</div>" +
+        '<p class="aviso">Orientativo: cada casa tiene su ritmo.</p>'],
+      ["exclusiva", "osc", "<h2>Cómo <em>trabajo.</em></h2>" +
+        '<p class="sub" style="opacity:.85">' + e(D.exclusiva.que_es) + "</p>" +
+        '<ul class="check">' + D.exclusiva.ganas.map(function (g) { return "<li>" + e(g) + "</li>"; }).join("") + "</ul>" +
+        ([D.exclusiva.honorarios, D.exclusiva.duracion].filter(Boolean).length ? '<p class="sub" style="margin-top:4vh">' + [D.exclusiva.honorarios, D.exclusiva.duracion].filter(Boolean).map(e).join(" · ") + "</p>" : "")],
+      ["siguiente", "", "<h2>El siguiente <em>paso.</em></h2>" +
+        '<p class="motivo" style="font-style:normal">' + e(D.siguiente) + "</p>" +
+        '<p class="sub" style="margin-top:8vh">' + e(M.nombre) + " · " + e(M.telefono) + "</p>"],
+    ];
+  }
+
+  var app = document.getElementById("app"), i = 0, lista = [];
+  function pinta() {
+    lista = pantallas();
+    var ids = lista.map(function (x) { return x[0]; }), h = location.hash.slice(1);
+    if (h && ids.indexOf(h) > -1 && pinta.primera !== false) i = ids.indexOf(h);
+    pinta.primera = false;
+    app.innerHTML = lista.map(function (x, k) { return '<section class="pant ' + x[1] + (k === i ? " on" : "") + '" id="p-' + x[0] + '">' + x[2] + "</section>"; }).join("") +
+      (guardado ? "" : '<div class="ejemplo">Datos de ejemplo</div>');
+    document.getElementById("b-izq").textContent = M.agencia;
+    document.getElementById("b-der").textContent = (i + 1) + " / " + lista.length;
+    var g = document.getElementById("guion"); g.textContent = D.guion[lista[i][0]] || "";
+  }
+  function ir(k) { i = Math.max(0, Math.min(lista.length - 1, k)); history.replaceState(null, "", "#" + lista[i][0]); pinta(); }
+
+  function campo(grupo, clave, etiqueta) { return '<label>' + etiqueta + '<input data-g="' + grupo + '" data-k="' + clave + '" value="' + String(D[grupo][clave] || "").replace(/"/g, "&quot;") + '"></label>'; }
+  function panel() {
+    var pn = document.getElementById("panel");
+    if (pn.style.display === "block") { pn.style.display = "none"; return; }
+    pn.innerHTML = "<h3>Datos de esta videollamada</h3>" +
+      "<h4>La casa (del valorador y la llamada)</h4>" +
+      campo("casa", "propietarios", "Propietarios") + campo("casa", "direccion", "Dirección") + campo("casa", "ciudad", "Ciudad") +
+      campo("casa", "tipo", "Tipo") + campo("casa", "m2", "m²") + campo("casa", "habitaciones", "Habitaciones") + campo("casa", "banos", "Baños") +
+      campo("casa", "planta", "Planta") + campo("casa", "estado", "Estado") + campo("casa", "motivo", "Por qué vende (sus palabras)") +
+      "<h4>Valoración (€)</h4>" + campo("valoracion", "desde", "Desde") + campo("valoracion", "hasta", "Hasta") + campo("valoracion", "testigos", "Con qué se ha calculado (ej. 8 ventas en 500 m)") +
+      "<h4>El precio (€)</h4>" + campo("precio", "siempre", "Como siempre (portal y cartel)") + campo("precio", "plan", "Con el plan (objetivo)") +
+      '<button id="guardar">Guardar</button> <button id="borrar" style="background:#999">Volver al ejemplo</button>';
+    pn.style.display = "block";
+    document.getElementById("guardar").onclick = function () {
+      pn.querySelectorAll("input").forEach(function (x) { D[x.dataset.g][x.dataset.k] = x.value.trim(); });
+      guardado = { casa: D.casa, valoracion: D.valoracion, precio: D.precio };
+      try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch (z) {}
+      pn.style.display = "none"; pinta();
+    };
+    document.getElementById("borrar").onclick = function () { try { localStorage.removeItem(CLAVE); } catch (z) {} location.reload(); };
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target.tagName === "INPUT") return;
+    if (ev.key === "ArrowRight" || ev.key === " " || ev.key === "PageDown") { ev.preventDefault(); ir(i + 1); }
+    else if (ev.key === "ArrowLeft" || ev.key === "PageUp") ir(i - 1);
+    else if (ev.key === "e" || ev.key === "E") panel();
+    else if (ev.key === "g" || ev.key === "G") { var g = document.getElementById("guion"); g.style.display = g.style.display === "block" ? "none" : "block"; }
+    else if (ev.key === "f" || ev.key === "F") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); }
+  });
+  app.addEventListener("click", function (ev) { if (ev.clientX > innerWidth / 2) ir(i + 1); else ir(i - 1); });
+  pinta();
+})();
+</script>
+</body>
+</html>
