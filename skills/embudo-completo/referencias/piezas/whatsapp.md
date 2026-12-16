@@ -22,6 +22,7 @@ En menos de 5 minutos, en horario. Primero el texto y detrás el vídeo corto. T
 
 ### 3. Guion del vídeo corto (40-60 s, a cámara)
 Se graba **una vez** y vale para todos los leads, así que no dice el nombre de nadie. Móvil en vertical, a la altura de los ojos, luz de frente, una toma, sin música. Estructura: quién soy y por qué te grabo esto → qué va a pasar ahora (llamada de 10 min → videollamada con tu valoración y tu plan) → por qué así (el ángulo en 2 frases) → contéstame con la hora que te venga bien → «hablamos muy pronto». ~145 palabras.
+Si no quiere salir a cámara, se monta con su voz y rótulos (en la clase: 41 s en vertical, sin música). Las escenas: «Solicitud recibida» → los 2 pasos → paso 1, llamada de 10 min → paso 2, videollamada con la valoración y el plan → portal y cartel frente a lanzarla bien → «Contéstame con tu hora» → su logo.
 
 ### 4. Mensajes rápidos (8-9)
 Con las variables de los mensajes rápidos de la RIC: `{{nombre}}`, `{{zona}}`, `{{mi_nombre}}`, `{{mi_empresa}}`, `{{mi_telefono}}` (si falta un dato sale en blanco). En la RIC: CRM → Mensajes rápidos → WhatsApp → nuevo. Para cada uno: cuándo se usa y en qué grupo va («Entra el lead», «La cita», «Después»).

@@ -44,5 +44,18 @@ Es el vídeo que el propietario ve en la landing antes de pulsar el botón. Tien
 - Sin cifras fuera del brief. Sin «el mejor», sin plazos garantizados.
 - Añade al final del `guion.md`: duración estimada, lista de rótulos y, si se monta sobre imágenes, qué imagen va en cada bloque (fotos reales de sus casas, su tour, su plano 3D…).
 
+## Montaje (si se hace con su voz sobre imágenes)
+Lo que aprendimos en la clase: la primera versión, oscura y con pocos cambios, Guille la tiró («muy oscuro, más ritmo, más currado, recursos reales»). La buena:
+- Fondo claro y algo nuevo en pantalla cada 1-2 segundos.
+- **Recursos reales del agente**: el paseo o las fotos de una casa suya, su tour 360° y su plano 3D grabados en pantalla, la web de una casa, su landing en el móvil, las pantallas de su valorador. Nada inventado.
+- Los rótulos del guion encima, en sus colores.
+- Sin música sin licencia y sin pantalla final: acaba con la última palabra.
+- Si usa voz clonada, que sea la suya y con su permiso.
+
 ## Después
-Cuando el vídeo exista, va en `landing/video/vsl.mp4` (H.264 + AAC, menos de 25 MB para que el zip no pase de 30 MB). Si pesa más: `ffmpeg -i bruto.mp4 -vf "scale=-2:720" -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 96k -movflags +faststart vsl.mp4`. O súbelo a YouTube (oculto) y pon el enlace en la landing.
+Cuando el vídeo exista, va en `landing/video/vsl.mp4` con una copia ligera para la web (en la clase: 1280 px, 9 MB frente a los 47 MB del original) y su póster:
+```
+ffmpeg -y -i bruto.mp4 -vf "scale=1280:-2" -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart landing/video/vsl.mp4
+ffmpeg -y -ss 3 -i bruto.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 3 landing/img/poster.jpg
+```
+Después rehaz el zip (`empaquetar-landing.sh`). Si un anuncio enseña la landing en el móvil, recaptúralo con el vídeo ya puesto. Otra opción: subirlo a YouTube (oculto) y poner el enlace en la landing.
