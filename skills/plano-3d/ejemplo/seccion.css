@@ -33,5 +33,5 @@
   #maqueta{height:480px}
   .m3-k{width:100%}
   .m3-lb{padding:4px 7px}.m3-lb b{font-size:11px}.m3-lb span{display:none}
-  .m3-hint{font-size:11px}
+  .m3-hint{font-size:11px;white-space:normal;width:88%;text-align:center}
 }

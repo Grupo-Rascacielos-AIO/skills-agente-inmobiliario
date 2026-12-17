@@ -1,104 +1,122 @@
 ---
 name: plano-3d
-description: Convierte el plano 2D de una vivienda (foto, PDF, captura de un portal como Idealista o Fotocasa, plano de Matterport o de catastro) en una maqueta 3D interactiva para web, con paredes que se levantan, suelos de madera, baldosa y gres, etiquetas con los m² de cada estancia y un botón para amueblarla en estilo nórdico o moderno. Úsala siempre que el agente diga «plano 3D», «pasa el plano a 3D», «hazme el plano en 3D», «maqueta 3D», «maqueta de la casa», «distribución en 3D», «amuebla el plano», «decoración virtual del plano», «home staging del plano», «quiero que el comprador vea la casa en 3D», «pon el plano en la web», «plano interactivo», «vista 3D del piso», o cuando una landing, ficha, dossier o presentación de un inmueble tenga plano y se pueda enseñar en 3D. Solo hace la maqueta (una sección HTML que se pega en cualquier página); la presentación completa para el propietario la hace la skill preparar-videollamada.
+description: Convierte el plano 2D de una vivienda (foto, PDF, captura de un portal como Idealista o Fotocasa, plano de Matterport o de catastro) en una maqueta 3D interactiva en un solo HTML, con paredes que se levantan, suelos de madera, baldosa y gres, etiquetas con los m² de cada estancia y un botón para amueblarla en estilo nórdico o moderno. Úsala siempre que el agente diga «plano 3D», «pasa el plano a 3D», «hazme el plano en 3D», «maqueta 3D», «maqueta de la casa», «distribución en 3D», «amuebla el plano», «decoración virtual del plano», «home staging del plano», «quiero que el comprador vea la casa en 3D», «pon el plano en la web», «plano interactivo», «vista 3D del piso», o cuando una landing, ficha, dossier o presentación de un inmueble tenga plano y se pueda enseñar en 3D. Solo hace la maqueta (un solo HTML que se ve en el chat o se pega en cualquier página); la presentación completa para el propietario la hace la skill preparar-videollamada.
 ---
 
-# Plano 3D · del plano plano a una maqueta que se puede girar
+# Plano 3D · del plano en papel a una maqueta que se puede girar
 
-Resultado: una sección web con la vivienda en 3D vista como una maqueta de arquitecto (paredes cortadas a media
-altura), que gira sola, se acerca con la rueda o con dos dedos y se amuebla con un toque (nórdico o moderno).
-Funciona en ordenador y en móvil, sin instalar nada y sin pagar nada: usa three.js desde un CDN con versión fija.
+Resultado: **un solo archivo HTML** con la vivienda en 3D vista como una maqueta de arquitecto (paredes cortadas a
+media altura). Gira sola, se acerca con la rueda o con dos dedos y se amuebla con un toque en estilo nórdico o
+moderno. Funciona en ordenador y en móvil, se ve dentro del chat de Claude y se puede subir a cualquier web.
 
-> **¿Un edificio de obra nueva con varias viviendas?** Usa la skill `edificio-interactivo`: la fachada con cada planta clicable, varias tipologías y 6 estilos de muebles (nórdico, moderno, japandi, art déco, mediterráneo) con su mismo formato de trazado. Su motor (`plantilla/motor3d.js`) sirve también para una casa suelta si quieres esos estilos o la piscina, la isla de cocina o las tumbonas.
-> **¿El comprador pregunta por el sol?** Con el mismo trazado (`plano-data.js`), la skill `sol-y-sombra` simula por dónde entra el sol a cada hora y cuántas horas de sol tiene cada estancia.
+Funciona igual en la app de Claude (web, escritorio o móvil, con «Ejecución de código y creación de archivos»
+activada) y en Claude Code. Solo necesita Python 3, sin instalar nada más.
 
-## Archivos
+> **¿Un edificio de obra nueva con varias viviendas?** Usa la skill `edificio-interactivo`: la fachada con cada planta clicable, varias tipologías y 6 estilos de muebles con su mismo formato de trazado.
+> **¿El comprador pregunta por el sol?** Con el mismo trazado (`plano-data.js`), la skill `sol-y-sombra` simula por dónde entra el sol a cada hora.
+> **¿La presentación completa para el propietario?** La hace `preparar-videollamada`, con este plano 3D dentro.
+
+## Qué hay en la skill
 | Archivo | Qué es |
 |---|---|
-| `motor/plano3d.js` | El motor. **No se toca por vivienda.** |
-| `plantilla/seccion.html` | CSS + HTML de la sección + los `<script>` en orden. Se pega en la página. |
+| `herramientas/montar_maqueta.py` | Junta todo en un solo HTML. **Así se entrega siempre.** |
+| `herramientas/comprobar_trazado.py` | Revisa el trazado contra la imagen del plano y pinta uno encima del otro. |
+| `herramientas/leer_datos.py` | Lo usan las dos anteriores para leer `plano-data.js`. |
+| `herramientas/comprobar-trazado.html` | La comprobación antigua, en navegador y con servidor local. Usa mejor `comprobar_trazado.py`. |
+| `motor/plano3d.js` y `motor/vendor/` | El motor 3D y las piezas de three.js. **No se tocan.** |
 | `plantilla/plano-data.js` | Ficha vacía para trazar una vivienda nueva. |
-| `ejemplo/` | Piso **ficticio** de 65 m²: `plano.svg` (el plano 2D), `plano-data.js` (el trazado) e `index.html` (la maqueta funcionando). |
-| `herramientas/comprobar-trazado.html` | Pinta lo trazado encima del plano para ver si cuadra, y dice las coordenadas de cualquier punto al hacer clic. |
+| `plantilla/seccion.html` | Estilo y botones de la sección. Lo lee `montar_maqueta.py`; no hace falta copiarlo. |
+| `ejemplo/` | Piso **ficticio** de 65 m²: `plano.png` / `plano.svg` (el plano 2D), `plano-data.js` (su trazado) e `index.html`. |
 
-## Qué necesito del agente
-1. **El plano**, lo más grande y nítido posible (imagen o PDF). Si solo tiene el link del portal, abrirlo con el
-   navegador integrado y buscar la imagen del plano. Si el anuncio no tiene plano: pedírselo al propietario
-   (escrituras, plano de obra, catastro) o hacer la presentación solo con fotos.
-2. **Una medida real** de alguna estancia (viene escrita en muchos planos: «Salón 5,20 × 4,00»). Si no hay ninguna,
-   usar una puerta (≈ 0,80 m de hueco) o la superficie total del anuncio.
-3. Opcional: la **marca** del agente (`~/.claude/mi-marca-inmobiliaria.md`) para que la sección use sus colores.
+En las órdenes de abajo, `SKILL` es la carpeta donde está este archivo. En la app de Claude suele ser
+`/mnt/skills/user/plano-3d`; si no, búscala con `find / -name montar_maqueta.py 2>/dev/null`.
 
-## Flujo (20-30 minutos por vivienda)
+## Qué necesito de la persona
+1. **El plano**, lo más grande y nítido posible (foto, captura del portal o PDF). Si solo tiene el enlace del
+   anuncio y no puedes abrirlo, pídele una captura del plano.
+2. **Una medida real** de alguna estancia (muchos planos la traen: «Salón 5,20 × 4,00»). Si no hay ninguna, usa
+   una puerta (≈ 0,80 m de hueco) o la superficie total del anuncio.
+3. **Nada más.** Los colores son opcionales. Si existe la marca del agente (`~/.claude/mi-marca-inmobiliaria.md`, o
+   un `mi-marca-inmobiliaria.md` en el conocimiento del Proyecto o adjunto al chat), usa `color_principal`,
+   `color_secundario` y `color_acento` con `--colores`. Si no existe, la maqueta sale con una paleta neutra:
+   **no lances `mi-marca` ni la pidas** para hacer el plano 3D (como mucho, sugiérela al final para la próxima vez).
 
-### 1 · Preparar la carpeta
-Crear una carpeta para la vivienda (o usar la de la presentación) y copiar dentro:
-`motor/plano3d.js`, `plantilla/plano-data.js` y la imagen del plano (`plano.jpg` o `plano.png`).
-Mirar el plano a tamaño completo con `Read` antes de trazar. Anotar su ancho y alto en píxeles
-(`sips -g pixelWidth -g pixelHeight plano.jpg` en Mac, o `file plano.png`).
+Si el anuncio no tiene plano: que lo pida al propietario (escrituras, plano de obra o catastro).
+
+## Flujo (15-30 minutos por vivienda)
+
+### 1 · Preparar
+Crea una carpeta de trabajo y copia dentro el plano y `SKILL/plantilla/plano-data.js`. Si el plano es un PDF, pasa
+la página del plano a PNG (por ejemplo, `pdftoppm -png -r 150 plano.pdf plano`). **Mira el plano a tamaño
+completo** antes de trazar. Su ancho y alto en píxeles los da `comprobar_trazado.py` en la primera línea.
 
 ### 2 · Calibrar la escala
-- Elegir una estancia con medida escrita, medir su ancho interior **en píxeles** y dividir:
-  `px = píxeles ÷ metros`. Ejemplo: el salón mide 5,20 m y ocupa 520 px → `px: 100`.
+- Elige una estancia con medida escrita, mide su ancho interior **en píxeles** y divide: `px = píxeles ÷ metros`.
+  Ejemplo: el salón mide 5,20 m y ocupa 520 px → `px: 100`.
 - `cx`, `cz` = centro aproximado del dibujo en píxeles (la mitad del ancho y del alto de la zona con paredes).
 - Comprobación rápida: ancho total en píxeles ÷ `px` ≈ ancho real de la vivienda. Si da 30 m para un piso, algo falla.
 
 ### 3 · Trazar en `plano-data.js` (todo en píxeles del plano: x a la derecha, y hacia abajo)
-- **`paredes`**: rectángulos `[x1, y1, x2, y2]` sobre el grosor negro de cada muro. **Dejar los huecos de las
+- **`paredes`**: rectángulos `[x1, y1, x2, y2]` sobre el grosor negro de cada muro. **Deja los huecos de las
   puertas** (las líneas finas y los arcos son puertas, no muro). Un muro con una puerta = dos rectángulos.
 - **`ventanas`**: los tramos de muro exterior que son ventana. Ese tramo NO va también en `paredes`.
 - **`suelos`**: un rectángulo por estancia con `'madera'`, `'baldosa'` (cocina, galería, terraza) o `'gres'`
   (baños). Una estancia en L = dos rectángulos.
-- **`etiquetas`**: `[nombre, 'm²', x, y, destacada]`. Destacar (`true`) solo la estancia que más vende.
-- **`muebles`**: `[tipo, x, y, giro, {opciones}]`. Giro en grados: **0 = el frente mira hacia abajo del plano,
-  90 = derecha, -90 = izquierda, 180 = arriba**. Camas, sofás, armarios, cocina y muebles de TV apoyan la espalda
-  en la pared contraria a la que miran.
+- **`etiquetas`**: `[nombre, 'm²', x, y, destacada]`. Destaca (`true`) solo la estancia que más vende.
+- **`muebles`**: `[tipo, x, y, giro, {opciones}]`, con `x, y` en el centro del mueble. Giro en grados:
+  **0 = el frente mira hacia abajo del plano, 90 = derecha, -90 = izquierda, 180 = arriba**. Camas, sofás,
+  armarios, cocina y muebles de TV apoyan la espalda en la pared contraria a la que miran.
 - Opcional: `estiloInicial: 'nordico'` (se amuebla sola al verla) y `colores: { pared, base, canto }`.
+
+Usa `SKILL/ejemplo/plano-data.js` como modelo: está comentado.
 
 **Catálogo de muebles** (medidas reales en metros):
 `sofa {w}` · `mesaCentro` · `alfombra {w,d}` · `muebleTV {w}` · `lamparaPie` · `planta {h}` · `comedor` (mesa de
 1,6 m y 4 sillas) · `aparador {w}` · `cocinaLineal {w}` (placa, fregadero y columna de nevera) · `ducha {w,d}` ·
 `lavabo {w}` · `inodoro` · `banera {w,d}` · `cama {w,l}` (1,6 = matrimonio; 0,9 = individual) · `mesilla` ·
 `escritorio {w}` (con silla) · `armario {w}`.
-Para colocar una pieza junto a una pared: posición = cara interior de la pared ± la mitad del fondo del mueble
+Para pegar una pieza a una pared: posición = cara interior de la pared ± la mitad del fondo del mueble
 (sofá 0,95 m · cama = largo `l` · armario 0,6 · cocina 0,62 · mueble TV 0,42 · lavabo 0,46), pasado a píxeles con `px`.
 
-### 4 · Comprobar el trazado (siempre)
-Servir la carpeta en local y abrir la herramienta con el plano y los datos de la vivienda:
+### 4 · Comprobar el trazado (siempre, antes de montar)
 ```
-npx serve <carpeta-de-la-skill>        # o la carpeta donde estén las tres cosas
-http://localhost:3000/herramientas/comprobar-trazado.html?plano=<ruta al plano>&datos=<ruta a plano-data.js>
+python3 SKILL/herramientas/comprobar_trazado.py plano.png plano-data.js
 ```
-Rojo = paredes, azul = ventanas, verde = suelos, naranja = muebles con una flecha hacia donde miran.
-Todo lo rojo tiene que caer encima de los muros negros, y ninguna flecha naranja debe apuntar a una pared.
-Hacer clic en el plano da las coordenadas exactas de ese punto: así se corrigen los rectángulos que no cuadran.
+- Corrige **todos los `ERROR`** y vuelve a pasarlo hasta que diga «sin errores». Lee también los avisos: el tamaño
+  total y los m² tienen que parecerse a los del plano.
+- Crea `comprobacion.html` (el plano con el trazado encima, se abre sin servidor) y, si hay Pillow y el plano es PNG
+  o JPG, `comprobacion.png`. **Mira esa imagen**: lo rojo (paredes) tiene que caer encima de los muros negros, lo
+  azul en las ventanas, y ninguna flecha naranja (el frente de cada mueble) debe apuntar a una pared ni tapar una puerta.
 
-### 5 · Montar la sección
-Pegar `plantilla/seccion.html` en la página: el `<style>` en el `<head>`, la `<section>` donde vaya, y los
-`<script>` antes de `</body>` **en el mismo orden**. Si la página define `--color-principal`, `--color-secundario`,
-`--color-acento`, `--font-titulos` y `--font-texto` (los colores de la marca del agente), la sección los usa.
-Un solo plano por página (el contenedor es `#maqueta`).
+### 5 · Montar la maqueta en un solo HTML
+```
+python3 SKILL/herramientas/montar_maqueta.py plano-data.js maqueta.html --titulo "Piso en calle Mayor"
+python3 SKILL/herramientas/montar_maqueta.py plano-data.js maqueta.html --colores "#1f2a2e,#f4efe8,#c8643b"
+```
+Mete dentro del HTML el motor, los datos y las piezas de three.js. Lo único que carga de fuera es `three.min.js`
+desde cdnjs.cloudflare.com (versión fija r128), que se permite en la vista previa de Claude.
+- **En la app de Claude:** enseña `maqueta.html` en el chat (como artefacto o vista previa) y dalo también para
+  descargar. **No lo partas en varios archivos ni cambies los `<script>`**: la vista previa solo carga código de
+  cdnjs, y por eso todo va dentro.
+- **Para una web que ya existe:** añade `--solo-seccion` y pega el bloque que sale donde vaya la maqueta. Una sola
+  maqueta por página (el contenedor es `#maqueta`).
+- **Para publicarla con su propio enlace, gratis:** entrar en app.netlify.com/drop y arrastrar una carpeta con el
+  HTML llamado `index.html`.
 
-### 6 · Revisar en el navegador (antes de enseñárselo a nadie)
-Abrir la página servida en local a tamaño de ordenador y a 375 px de ancho:
-1. Bajar hasta la maqueta: las paredes se levantan y aparecen las etiquetas.
-2. Pulsar **Nórdico** y **Moderno**; mirar **Desde arriba** y **A ras de suelo**: ningún mueble atraviesa una pared,
+### 6 · Revisar antes de enseñarla
+1. Que se vea: suben las paredes y aparecen las etiquetas.
+2. Pulsa **Nórdico** y **Moderno** y mira **Desde arriba** y **A ras de suelo**: ningún mueble atraviesa una pared,
    tapa una puerta o mira a la pared.
-3. Consola sin errores.
-4. **Los m² y los dormitorios del plano tienen que cuadrar con el anuncio.** Si no cuadran, avisar al agente antes
-   de publicar (a veces el plano del portal es de otra planta o de otra vivienda).
+3. **Los m² y los dormitorios tienen que cuadrar con el anuncio.** Si no cuadran, avisa antes de publicar (a veces
+   el plano del portal es de otra planta o de otra vivienda).
+4. Al entregar, recuerda en una frase que las medidas son aproximadas y los muebles, orientativos (la maqueta ya lo
+   dice debajo).
 
 ## Errores que ya se han cometido (no repetir)
+- **Maqueta en blanco en el chat**: pasa si se cargan piezas de three.js desde otro sitio que no sea cdnjs. Monta
+  siempre con `montar_maqueta.py`.
 - **Paredes a altura real (2,5 m) tapan el interior.** Se dejan a 1,15 m con canto oscuro (`alturaCorte`).
-- **Muebles más altos que el corte** sobresalen de la maqueta: el armario ya se ajusta solo; no subir `alturaCorte` de 1,3.
-- **Giro con el signo cambiado** = camas y sofás mirando a la pared. Comprobar siempre con las flechas de la herramienta.
-- **Paredes encima de las ventanas**: un tramo es pared o ventana, nunca las dos cosas.
-- **Caché**: al cambiar `plano-data.js` o el motor ya publicados, subir el número de `?v=1` en los `<script>`.
-- **La rueda del ratón no hace zoom hasta hacer clic en la maqueta** (a propósito, para no bloquear el scroll de la página).
-
-## Ideas para más adelante
-Puertas con su arco · más estilos (industrial, mediterráneo) · vídeo de 10 s girando para redes.
-
-## En la app de Claude (sin terminal)
-
-Si no existe `~/.claude/mi-marca-inmobiliaria.md` (por ejemplo, en la app de Claude), busca un archivo `mi-marca-inmobiliaria.md` en el conocimiento del Proyecto o adjunto al chat y úsalo igual. Si tampoco está, lanza `mi-marca`. Entrega siempre el resultado como archivos para **descargar** (HTML, imágenes) y, para publicar, explica Netlify Drop: entrar en app.netlify.com/drop y arrastrar la carpeta. Si no puedes abrir un enlace de un portal, pide las fotos y que pegue el texto del anuncio.
+- **Muebles más altos que el corte** sobresalen: el armario ya se ajusta solo; no subas `alturaCorte` de 1,3.
+- **Giro con el signo cambiado** = camas y sofás mirando a la pared. `comprobar_trazado.py` lo detecta.
+- **Paredes encima de las ventanas**: un tramo es pared o ventana, nunca las dos. También lo detecta.
+- **La rueda del ratón no hace zoom hasta hacer clic en la maqueta** (a propósito, para no bloquear el scroll).
