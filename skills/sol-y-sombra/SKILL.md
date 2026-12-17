@@ -19,6 +19,8 @@ Funciona en ordenador y en móvil, sin instalar nada ni pagar nada: three.js des
 | `motor/sol-y-sombra.js` | El motor: cálculo del sol, escena 3D, controles, tabla de horas y vídeo. **No se toca por vivienda.** |
 | `plantilla/index.html` | La página. Se copia tal cual a la carpeta de la vivienda. |
 | `plantilla/sol-data.js` | Ficha vacía con los datos del sol (ubicación, norte, planta, entorno, marca). |
+| `motor/vendor/OrbitControls.js` | La pieza de three.js para girar la escena (r128, licencia MIT). Se copia con el motor. |
+| `herramientas/montar_html.py` | Junta todo en **un solo HTML** para enseñarlo en el chat o subirlo a una web. Solo Python 3. |
 | `ejemplo/` | Ático **ficticio** con terraza en una ciudad de ejemplo con la latitud de Valencia: `plano-data.js`, `sol-data.js` e `index.html`. |
 
 El plano va en un `plano-data.js` con **el mismo formato de la skill `plano-3d`** (paredes, ventanas, suelos,
@@ -34,8 +36,8 @@ etiquetas, en píxeles del plano). Los muebles, si los hay, se ignoran.
 ## Flujo (15-30 minutos por vivienda)
 
 ### 1 · Preparar la carpeta
-Crear una carpeta para la vivienda y copiar dentro `plantilla/index.html`, `plantilla/sol-data.js` y
-`motor/sol-y-sombra.js`. Cambiar el `<title>` del `index.html`.
+Crear una carpeta para la vivienda y copiar dentro `plantilla/index.html`, `plantilla/sol-data.js`,
+`motor/sol-y-sombra.js` y `motor/vendor/OrbitControls.js`. Cambiar el `<title>` del `index.html`.
 
 ### 2 · El trazado del plano (`plano-data.js`)
 - **Si ya existe** el plano 3D de esta vivienda: copiar su `plano-data.js` a la carpeta, sin tocarlo.
@@ -90,11 +92,19 @@ Leer `~/.claude/mi-marca-inmobiliaria.md` y rellenar `marca`: `nombre`, `agencia
 `colorPrincipal` (← `color_principal`), `colorAcento` (← `color_acento`), `fuenteTitulos` y `fuenteTexto`
 (← `tipografia_titulos` y `tipografia_texto`; si son de Google Fonts, añadir su `<link>` en el `<head>` del
 `index.html`) y `logo`. **El logo se copia a la carpeta** (`logo.png`) y se pone la ruta relativa: si viene de
-otra web, el navegador no deja meterlo en el vídeo. Si no hay archivo de marca, lanzar la skill `mi-marca` o dejarlo
-vacío (sale sin marca).
+otra web, el navegador no deja meterlo en el vídeo. Si no hay archivo de marca, dejarlo vacío (sale sin marca):
+**no lanzar `mi-marca` ni pedirla** para esto (como mucho, sugerirla al final).
 
 ### 5 · Abrir y revisar
-Servir la carpeta en local (no vale abrir el archivo con doble clic) y abrir la página:
+Lo más fácil: montarla en **un solo HTML**, que se abre con doble clic y se ve en el chat de Claude:
+```
+python3 <carpeta-de-la-skill>/herramientas/montar_html.py <carpeta-de-la-vivienda> sol.html --titulo "Ático en la calle Mayor"
+```
+Mete dentro el motor, la pieza de three.js, los datos y el logo (si es un archivo de la carpeta). Solo carga de
+fuera `three.min.js` desde cdnjs, que la vista previa de Claude permite. **No cambies esos `<script>`**: si se
+carga algo de otro sitio, en el chat sale en blanco.
+
+O servir la carpeta en local (no vale abrir su `index.html` con doble clic) y abrir la página:
 ```
 cd <carpeta-de-la-vivienda>
 python3 -m http.server 8765        # o: npx serve
@@ -125,8 +135,9 @@ En el móvil la grabación puede no estar disponible (depende del navegador): gr
 
 ### 7 · Mandarlo al comprador
 - **El vídeo**: es lo más cómodo para el comprador. Junto con el texto de «Copiar el resumen».
-- **La página interactiva**: para que la abra él, hay que subirla a internet. La forma más sencilla es arrastrar la
-  carpeta de la vivienda (con `index.html`, `plano-data.js`, `sol-data.js`, `sol-y-sombra.js` y el logo) a
+- **La página interactiva**: para que la abra él, hay que subirla a internet. La forma más sencilla es arrastrar una
+  carpeta con el HTML del paso 5 renombrado a `index.html` (o la carpeta de la vivienda entera, con `index.html`,
+  `plano-data.js`, `sol-data.js`, `sol-y-sombra.js`, `OrbitControls.js` y el logo) a
   **Netlify Drop** (app.netlify.com/drop) o subirla a **Vercel** con su panel o con `npx vercel` desde la carpeta.
   Da un enlace público para mandar por WhatsApp. Si no se quiere publicar, enseñarla en local en la visita o en la
   videollamada compartiendo pantalla.
@@ -162,8 +173,10 @@ En el móvil la grabación puede no estar disponible (depende del navegador): gr
 - **Caché**: al cambiar los datos de una página ya publicada, subir el número de `?v=1` en los `<script>`.
 
 ## En la app de Claude (sin terminal)
-Si no existe `~/.claude/mi-marca-inmobiliaria.md`, buscar `mi-marca-inmobiliaria.md` en el conocimiento del
-Proyecto o adjunto al chat; si tampoco está, lanzar `mi-marca` o seguir sin marca. Entregar la carpeta como
-archivos para **descargar** (o un ZIP) y explicar Netlify Drop: entrar en app.netlify.com/drop y arrastrar la
-carpeta. El vídeo lo graba el agente desde la página publicada, con el botón **● Grabar**. Si no puede abrir el
-enlace del portal, pedirle la imagen del plano y la dirección.
+Hace falta «Ejecución de código y creación de archivos» activada. La marca: si no existe
+`~/.claude/mi-marca-inmobiliaria.md`, buscar `mi-marca-inmobiliaria.md` en el conocimiento del Proyecto o adjunto
+al chat; si tampoco está, seguir sin marca (no lanzar `mi-marca`). Montar la página con `herramientas/montar_html.py`
+(paso 5), **enseñarla en el chat** y darla para **descargar**. Para publicarla, Netlify Drop: entrar en
+app.netlify.com/drop y arrastrar una carpeta con ese HTML llamado `index.html`. El vídeo lo graba el agente desde la
+página publicada o abierta en su navegador, con el botón **● Grabar** (dentro del chat puede no estar disponible).
+Si no puede abrir el enlace del portal, pedirle la imagen del plano y la dirección.

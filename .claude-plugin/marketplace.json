@@ -10,7 +10,7 @@
       "displayName": "Agente inmobiliario (pack completo)",
       "source": "./",
       "description": "Todas las skills del repositorio en un solo plugin. La opción recomendada.",
-      "version": "1.6.3",
+      "version": "1.7.0",
       "category": "inmobiliaria",
       "tags": [
         "inmobiliaria",
@@ -97,7 +97,7 @@
         "./skills/preparar-videollamada"
       ],
       "description": "Prepara la videollamada con un propietario según su perfil: presentación con su casa, plano 3D, plan de marketing con diagramas, mockups de portal y redes y la valoración con mapa 3D de testigos; adelanto para WhatsApp y chuleta de la llamada.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "inmobiliaria"
     },
     {
@@ -147,7 +147,7 @@
         "./skills/sol-y-sombra"
       ],
       "description": "Simula el sol de una vivienda a partir de su plano: por dónde entra hora a hora, horas de sol por estancia y vídeo para el comprador.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "inmobiliaria"
     }
   ]

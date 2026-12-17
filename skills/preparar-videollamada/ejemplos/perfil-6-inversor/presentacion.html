@@ -724,9 +724,7 @@ section{position:relative}
     $('nPlano').textContent=PL.nota||'Maqueta hecha a partir del plano. Medidas aproximadas y mobiliario orientativo.';
     const cargar=(src)=>new Promise((ok,ko)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>ko(new Error('No se ha podido cargar '+src)); document.body.appendChild(s); });
     ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-     'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
-     'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js',
-     'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js',
+     'three-extras.js?v=1',
      'plano-data.js?v=1','plano3d.js?v=1'].reduce((p,src)=>p.then(()=>{
        if(src.startsWith('plano3d.js')&&window.PLANO_DATA&&PL.estilo_inicial) window.PLANO_DATA.estiloInicial=PL.estilo_inicial;
        return cargar(src);

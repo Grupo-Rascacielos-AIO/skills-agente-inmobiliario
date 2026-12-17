@@ -21,7 +21,7 @@ No hay una «landing» aparte: la presentación es la propuesta completa. Si des
 
 Archivos de la skill:
 - [perfiles.md](perfiles.md): los 6 perfiles, con cómo se detectan, el ángulo, el ajuste del plan, las preguntas y las objeciones. **Léelo antes de generar.**
-- [plantilla/](plantilla/): `presentacion.html`, `adelanto.html`, `chuleta.html`, `comun.js`, `valoracion.js`, `premium.css`, `acabado.js`, `plan-vistas.html` y `plano3d.js` (no se tocan: todo sale de `datos.js`) y `datos.js`, la ficha de referencia con todos los campos comentados.
+- [plantilla/](plantilla/): `presentacion.html`, `adelanto.html`, `chuleta.html`, `comun.js`, `valoracion.js`, `premium.css`, `acabado.js`, `plan-vistas.html`, `plano3d.js` y `three-extras.js` (las piezas de three.js para el plano 3D; no se tocan: todo sale de `datos.js`) y `datos.js`, la ficha de referencia con todos los campos comentados.
 - [ejemplos/casa-ejemplo/](ejemplos/casa-ejemplo/): la casa de ejemplo completa, con fotos, plano 3D y una valoración con datos reales. Ábrela para ver cómo queda todo.
 - [ejemplos/](ejemplos/): seis casos terminados con datos ficticios, uno por perfil (`perfil-1-…` a `perfil-6-…`), cada uno con sus tres piezas y `mensajes.md`. El `datos.js` del perfil que toque es el **modelo** que copias y rellenas.
 - [referencia/desde-un-portal.md](referencia/desde-un-portal.md): cómo sacar datos, fotos y plano de un link de Idealista u otro portal.
@@ -88,8 +88,8 @@ Del perfil salen `angulo` (tipo de sección y contenido), el ajuste del `plan` s
 
 ## Paso 4 · Plano 3D (si hay plano)
 
-1. Usa la skill **`plano-3d`** (en esta misma colección) para trazar `plano-data.js` a partir del plano del anuncio o del que te mande el propietario. Comprueba el trazado con su herramienta (`comprobar-trazado.html`): sin errores de giro ni muebles que atraviesen paredes.
-2. Copia `plantilla/plano3d.js` a la carpeta y pon `plano: { activo: true }` en `datos.js`. Si quieres que se amueble sola al verla, `estilo_inicial: 'nordico'` (o `'moderno'`).
+1. Usa la skill **`plano-3d`** (en esta misma colección) para trazar `plano-data.js` a partir del plano del anuncio o del que te mande el propietario. Comprueba el trazado con su herramienta (`herramientas/comprobar_trazado.py`, sin servidor): sin errores de giro ni muebles que atraviesen paredes.
+2. Copia `plantilla/plano3d.js` y `plantilla/three-extras.js` a la carpeta y pon `plano: { activo: true }` en `datos.js`. Si quieres que se amueble sola al verla, `estilo_inicial: 'nordico'` (o `'moderno'`).
 3. Al estar activo, el plan cambia solo el pilar de decoración virtual por «Plano 3D y decoración virtual». **Ojo:** si escribes tus propios `plan.pilares` (perfiles 4 y 6), ese cambio no se hace solo: pon tú el pilar `cubo` en lugar del `sofa`.
 4. **Sin plano** (o sin la skill `plano-3d` instalada): `plano: { activo: false }`, «sin plano» en `falta` y listo. La sección del 3D no sale y no se carga nada. **No inventes un plano.**
 5. Si los m² o los dormitorios del plano no cuadran con el anuncio, avisa al agente.
