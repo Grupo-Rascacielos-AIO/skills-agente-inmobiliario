@@ -41,7 +41,7 @@ Crear una carpeta para la vivienda y copiar dentro `plantilla/index.html`, `plan
 - **Si ya existe** el plano 3D de esta vivienda: copiar su `plano-data.js` a la carpeta, sin tocarlo.
 - **Si no existe**: trazarlo siguiendo los pasos 1 a 4 de la skill `plano-3d` (calibrar la escala `px`, el centro
   `cx`, `cz`, paredes, ventanas, suelos y etiquetas; los muebles no hacen falta). Comprobarlo con su
-  `herramientas/comprobar-trazado.html`.
+  `herramientas/comprobar_trazado.py` (sin servidor).
 - Para el sol importa sobre todo:
   - **Cada ventana en su sitio y con su ancho.** Un tramo es pared o ventana, nunca las dos cosas.
   - **Un suelo por estancia con su etiqueta encima** (el nombre de la etiqueta es el de la tabla). Los suelos sin
