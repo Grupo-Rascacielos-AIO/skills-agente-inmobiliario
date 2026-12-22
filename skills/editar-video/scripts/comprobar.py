@@ -30,8 +30,18 @@ def herramientas() -> bool:
         filtros = subprocess.run([shutil.which("ffmpeg"), "-nostdin", "-hide_banner", "-filters"],
                                  capture_output=True, text=True).stdout
         tiene_ass = " ass " in filtros
-        print(f"{'OK ' if tiene_ass else 'FALTA'} subtítulos en ffmpeg (libass)")
-        bien &= tiene_ass
+        try:
+            import PIL
+            tiene_pillow = True
+        except ImportError:
+            tiene_pillow = False
+        if tiene_ass:
+            print("OK  subtítulos (ffmpeg con libass)")
+        elif tiene_pillow:
+            print(f"OK  subtítulos (Pillow {PIL.__version__}; este ffmpeg viene sin libass y no hace falta)")
+        else:
+            print("FALTA Pillow para los subtítulos (pip install pillow, en este mismo Python)")
+        bien &= tiene_ass or tiene_pillow
     return bien
 
 

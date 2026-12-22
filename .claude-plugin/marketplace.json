@@ -1,6 +1,6 @@
 {
   "name": "skills-agente-inmobiliario",
-  "description": "Skills de Claude Code para agentes inmobiliarios: tu marca, presentaciones, la videollamada con el propietario, la propuesta en la videollamada, tu embudo de captación completo, planos 3D, edificios interactivos de obra nueva, copywriting, informe de valoración, un equipo de agentes que trabaja en paralelo, edición de vídeo, tomas de recurso y simulador de sol.",
+  "description": "Skills de Claude Code para agentes inmobiliarios: tu marca, presentaciones, la videollamada con el propietario, la propuesta en la videollamada, tu embudo de captación completo, planos 3D, edificios interactivos de obra nueva, copywriting, informe de valoración, un equipo de agentes que trabaja en paralelo, edición de vídeo sencilla y premium, transiciones con IA, tomas de recurso y simulador de sol.",
   "owner": {
     "name": "Skills Agente Inmobiliario"
   },
@@ -10,7 +10,7 @@
       "displayName": "Agente inmobiliario (pack completo)",
       "source": "./",
       "description": "Todas las skills del repositorio en un solo plugin. La opción recomendada.",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "category": "inmobiliaria",
       "tags": [
         "inmobiliaria",
@@ -127,7 +127,7 @@
         "./skills/editar-video"
       ],
       "description": "Quita silencios, fallos y coletillas de tus vídeos a cámara, pone subtítulos con tu marca y saca reels verticales de un vídeo largo.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "inmobiliaria"
     },
     {
@@ -148,6 +148,26 @@
       ],
       "description": "Simula el sol de una vivienda a partir de su plano: por dónde entra hora a hora, horas de sol por estancia y vídeo para el comprador.",
       "version": "1.1.0",
+      "category": "inmobiliaria"
+    },
+    {
+      "name": "video-premium",
+      "source": "./",
+      "skills": [
+        "./skills/video-premium"
+      ],
+      "description": "Edición con acabado de productora: persona recortada, palabras gigantes detrás, fotos que salen de su espalda, contadores, música y efectos de sonido. En tu ordenador y sin programas de pago.",
+      "version": "1.0.0",
+      "category": "inmobiliaria"
+    },
+    {
+      "name": "transiciones-ia",
+      "source": "./",
+      "skills": [
+        "./skills/transiciones-ia"
+      ],
+      "description": "Transiciones con IA en Higgsfield: la reforma que aparece al caminar, la habitación que se amuebla sola, el cambio de sitio sin cortar. Con el coste antes de gastar.",
+      "version": "1.0.0",
       "category": "inmobiliaria"
     }
   ]

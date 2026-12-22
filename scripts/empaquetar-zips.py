@@ -20,9 +20,11 @@ CORTAS = {
     "editar-video": "Quita silencios, fallos y coletillas de tus vídeos a cámara, pone subtítulos con tu marca y saca reels verticales de un vídeo largo. «Edita este vídeo».",
     "tomas-de-recurso": "Revisa tus vídeos del ordenador o del Drive, los etiqueta por tema y calidad, los ordena sin borrar nada y pone la mejor toma encima de tus vídeos. «Ordena mis vídeos del Drive».",
     "embudo-completo": "Monta tu embudo de captación completo con Claude: brief, anuncios, landing en zip para la RIC, vídeo, WhatsApp, emails, videollamada y campaña de Meta. «Monta mi embudo».",
+    "video-premium": "Edición de vídeo premium para agentes: persona recortada, palabras gigantes detrás, fotos que salen de su espalda, contadores, música y efectos. «Edítalo premium», «ponle efecto wow».",
+    "transiciones-ia": "Transiciones con IA en Higgsfield: la reforma que aparece al caminar, la casa que se amuebla sola o el cambio de sitio. Te dice el coste antes de gastar. «Que se reforme sola».",
     "sol-y-sombra": "Simula el sol de una vivienda a partir de su plano: por dónde entra hora a hora, horas de sol por estancia y vídeo para el comprador. «¿Cuántas horas de sol tiene este ático?».",
 }
-FUERA = {".DS_Store", "_capturas", "node_modules", "CONTRATO-UNIFICACION.md"}
+FUERA = {".DS_Store", "_capturas", "node_modules", "CONTRATO-UNIFICACION.md", "__pycache__"}
 
 salida = RAIZ / "zips"
 salida.mkdir(exist_ok=True)

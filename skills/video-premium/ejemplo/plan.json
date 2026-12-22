@@ -1,0 +1,20 @@
+{
+  "video": "base.mov",
+  "alfa": "alfa",
+  "salida": "final.mp4",
+  "colores": {"acento": "#C46B4A", "acento_claro": "#F6D9C4", "claro": "#FFFFFF", "oscuro": "#15110E"},
+  "camara": [[0, 1.0], [2.4, 1.03], [5.6, 1.05], [5.8, 1.14], [6.63, 1.17]],
+  "centro": [0.45, 0.4],
+  "musica": {"archivo": "musica.mp3", "desde": 0, "volumen_db": -17},
+  "efectos": [
+    {"tipo": "color", "i": 0, "golpe": 1.3, "f": 1.95},
+    {"tipo": "palabra", "i": 0.12, "f": 1.24, "texto": "¿Te imaginas", "y": 0.36, "ancho": 0.9, "sonido": false},
+    {"tipo": "palabra", "i": 1.28, "f": 2.08, "arriba": "comprar un", "texto": "edificio", "y": 0.35, "ancho": 0.98},
+    {"tipo": "fichas", "i": 2.0, "f": 3.0, "fotos": [{"foto": "fotos/terraza.jpg", "texto": "Terraza"}, {"foto": "fotos/salon.jpg", "texto": "Salón"}]},
+    {"tipo": "pildora", "i": 2.05, "f": 4.15, "icono": "pin", "texto": "Barrio, Ciudad", "y": 0.87},
+    {"tipo": "golpe", "i": 2.95},
+    {"tipo": "contador", "i": 2.95, "f": 4.35, "a": 10, "arriba": "a solo", "abajo": "segundos andando", "y": 0.64, "corre": 0.5, "tam": 0.42},
+    {"tipo": "ruta", "i": 4.4, "f": 6.63, "origen": "El edificio", "y": 0.72, "paradas": [{"texto": "Hospital", "en": 4.62, "dato": "10 s"}, {"texto": "Banco", "en": 5.78, "dato": "10 s"}]},
+    {"tipo": "palabra", "i": 5.7, "f": 6.9, "arriba": "en pleno", "texto": "centro", "y": 0.21, "ancho": 0.86}
+  ]
+}

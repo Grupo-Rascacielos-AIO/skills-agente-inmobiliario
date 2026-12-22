@@ -14,11 +14,18 @@ Si existe la carpeta «fuentes/» junto al vídeo, usa las tipografías que haya
 
 Deja también un .srt (subtítulos aparte, para YouTube o para revisar el texto) y el .ass (el diseño).
 --solo-archivo: crea el .ass y el .srt sin grabar el vídeo (para revisar el texto antes).
+
+Si el ffmpeg instalado no sabe leer .ass (el de Homebrew en Mac viene sin libass), dibuja los mismos subtítulos con
+Pillow y los pone encima: el resultado es el mismo y no hay que instalar otro ffmpeg.
 """
 from __future__ import annotations
 
 import argparse
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -99,6 +106,108 @@ def ts_srt(s: float) -> str:
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
+def ffmpeg_lee_ass() -> bool:
+    ruta = shutil.which("ffmpeg")
+    if not ruta:
+        return False
+    filtros = subprocess.run([ruta, "-nostdin", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    return " ass " in filtros
+
+
+def buscar_fuente(nombre: str, carpeta: Path) -> str:
+    """Archivo de la tipografía en negrita: primero «fuentes/», después las del ordenador."""
+    from PIL import ImageFont
+    casa = Path.home()
+    propias = [carpeta / "fuentes"]
+    sistema = [casa / "Library/Fonts", Path("/Library/Fonts"), Path("/System/Library/Fonts/Supplemental"),
+               Path("/System/Library/Fonts"), Path("C:/Windows/Fonts"),
+               casa / "AppData/Local/Microsoft/Windows/Fonts", Path("/usr/share/fonts")]
+    mejor, nota_mejor = "", -1
+    buscado = normal(nombre)
+    for k, lugar in enumerate(propias + sistema):
+        if not lugar.is_dir():
+            continue
+        for f in sorted(lugar.rglob("*")):
+            if f.suffix.lower() not in (".ttf", ".otf", ".ttc"):
+                continue
+            if buscado[:4] not in normal(f.stem) and k > 0:
+                continue
+            try:
+                familia, corte = ImageFont.truetype(str(f), 20).getname()
+            except OSError:
+                continue
+            corte = (corte or "").lower()
+            if "italic" in corte or "oblique" in corte:
+                continue
+            nota = (4 if normal(familia) == buscado else 0) + (2 if k == 0 else 0)
+            nota += 3 if corte in ("bold", "extrabold", "extra bold") else (1 if "bold" in corte else 0)
+            if (normal(familia) == buscado or k == 0) and nota > nota_mejor:
+                mejor, nota_mejor = str(f), nota
+    if mejor:
+        return mejor
+    if buscado != "arial":
+        avisar(f"No encuentro la tipografía «{nombre}»: uso Arial (puedes dejar su .ttf en «fuentes/»).")
+        return buscar_fuente("Arial", carpeta)
+    fallar("No encuentro ninguna tipografía. Deja un archivo .ttf en la carpeta «fuentes/» junto al vídeo.")
+    return ""
+
+
+def grabar_con_pillow(video: Path, salida: Path, dibujos: list, est: dict) -> None:
+    """dibujos = [(inicio, fin, [(texto, color_hex), …]), …]. Una imagen por golpe y ffmpeg las pone encima."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        fallar("Falta Pillow para dibujar los subtítulos. Instálalo con:  " + sys.executable + " -m pip install pillow")
+    letra = ImageFont.truetype(buscar_fuente(est["fuente"], video.parent), est["tamano"])
+    borde = max(2, round(est["tamano"] * 0.09))
+    franja = est["tamano"] * 2 + borde * 2
+    franja += franja % 2
+    util = est["ancho"] - 2 * est["margen"]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        Image.new("RGBA", (est["ancho"], franja), (0, 0, 0, 0)).save(tmp / "vacio.png")
+        lista, reloj = ["ffconcat version 1.0"], 0.0
+
+        def poner(nombre: str, dura: float) -> None:
+            lista.extend([f"file {nombre}", f"duration {dura:.4f}"])
+
+        for n, (a, b, trozos) in enumerate(dibujos):
+            if a > reloj + 0.001:
+                poner("vacio.png", a - reloj)
+                reloj = a
+            if b <= reloj:
+                continue
+            espacio = letra.getlength(" ")
+            total = sum(letra.getlength(t) for t, _ in trozos) + espacio * (len(trozos) - 1)
+            f, esp = letra, espacio
+            if total > util:  # una palabra muy larga: se encoge para que no se salga
+                f = letra.font_variant(size=max(12, int(est["tamano"] * util / total)))
+                esp = f.getlength(" ")
+                total = sum(f.getlength(t) for t, _ in trozos) + esp * (len(trozos) - 1)
+            img = Image.new("RGBA", (est["ancho"], franja), (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            x0 = (est["ancho"] - total) / 2
+            for pasada in ("borde", "letra"):
+                x = x0
+                for t, color in trozos:
+                    if pasada == "borde":
+                        d.text((x, franja / 2), t, font=f, anchor="lm", fill=est["borde"], stroke_width=borde,
+                               stroke_fill=est["borde"])
+                    else:
+                        d.text((x, franja / 2), t, font=f, anchor="lm", fill=color)
+                    x += f.getlength(t) + esp
+            img.save(tmp / f"g{n:05d}.png")
+            poner(f"g{n:05d}.png", b - reloj)
+            reloj = b
+        poner("vacio.png", 1.0)
+        lista.append("file vacio.png")
+        (tmp / "lista.txt").write_text("\n".join(lista) + "\n", encoding="utf-8")
+        ejecutar(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", "lista.txt",
+                  "-filter_complex", f"[1:v]format=rgba[s];[0:v][s]overlay=0:{est['y'] - franja // 2}:eof_action=pass[v]",
+                  "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                  "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(salida)], cwd=tmp)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Subtítulos quemados con el estilo del agente.")
     ap.add_argument("video")
@@ -149,7 +258,9 @@ Style: Sub,{fuente},{tamano},{blanco},{blanco},{borde},&H64000000,-1,0,0,0,100,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    eventos, srt = [], []
+    eventos, srt, dibujos = [], [], []
+    hexa = lambda h, x: h if re.fullmatch(r"#[0-9A-Fa-f]{6}", (h or "").strip()) else x
+    color_base, color_vivo = hexa(estilo["subtitulos_color"], "#FFFFFF"), "#" + resaltado_hex.strip().lstrip("#")
     for g, grupo in enumerate(grupos):
         ini = grupo[0]["i"]
         fin = grupo[-1]["f"] + 0.25
@@ -161,6 +272,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         pos_tag = f"{{\\an5\\pos({an // 2},{y})}}"
         if not resaltar or len(grupo) == 1:
             eventos.append(f"Dialogue: 0,{ts_ass(ini)},{ts_ass(fin)},Sub,,0,0,0,,{pos_tag}{' '.join(textos)}")
+            dibujos.append((ini, fin, [(t, color_base) for t in textos]))
             continue
         for k, p in enumerate(grupo):  # la palabra que suena, en el color de acento
             a = ini if k == 0 else p["i"]
@@ -169,6 +281,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 continue
             partes = [(f"{{\\c{resaltado}}}{t}{{\\c{blanco}}}" if j == k else t) for j, t in enumerate(textos)]
             eventos.append(f"Dialogue: 0,{ts_ass(a)},{ts_ass(b)},Sub,,0,0,0,,{pos_tag}{' '.join(partes)}")
+            dibujos.append((a, b, [(t, color_vivo if j == k else color_base) for j, t in enumerate(textos)]))
 
     ass = video.with_suffix(".ass")
     ass.write_text(cab + "\n".join(eventos) + "\n", encoding="utf-8")
@@ -180,6 +293,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         return
 
     salida = Path(args.salida).expanduser().resolve() if args.salida else carpeta / f"{video.stem}-subtitulado.mp4"
+    if not ffmpeg_lee_ass():
+        grabar_con_pillow(video, salida, dibujos, {
+            "fuente": fuente, "tamano": tamano, "ancho": an, "margen": margen, "y": y,
+            "borde": hexa(estilo["subtitulos_borde"], "#000000")})
+        dv, da = duraciones(salida)
+        avisar(f"Listo: {salida} · imagen {dv:.3f} s · sonido {da:.3f} s")
+        return
     filtro = f"ass={ass.name}"
     if (carpeta / "fuentes").is_dir():
         filtro += ":fontsdir=fuentes"

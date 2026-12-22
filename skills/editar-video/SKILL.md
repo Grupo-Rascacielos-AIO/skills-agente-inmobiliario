@@ -58,11 +58,12 @@ Si todo sale `OK`, sigue. Si falta algo, dile al agente en una línea qué vas a
 |---|---|---|
 | ffmpeg y ffprobe | `brew install ffmpeg` (si no tiene Homebrew: instalarlo desde brew.sh, le pedirá su contraseña del Mac; que la escriba él) | `winget install --id Gyan.FFmpeg -e` y cerrar y abrir la terminal |
 | Python 3 | Ya viene en la mayoría de Mac (`python3 --version`). Si no: `brew install python` | `winget install --id Python.Python.3.12 -e` |
-| Entorno con Whisper | `python3 -m venv ~/.claude/editar-video-env`<br>`~/.claude/editar-video-env/bin/pip install faster-whisper numpy` | `py -m venv %USERPROFILE%\.claude\editar-video-env`<br>`%USERPROFILE%\.claude\editar-video-env\Scripts\pip install faster-whisper numpy` |
+| Entorno con Whisper | `python3 -m venv ~/.claude/editar-video-env`<br>`~/.claude/editar-video-env/bin/pip install faster-whisper numpy pillow` | `py -m venv %USERPROFILE%\.claude\editar-video-env`<br>`%USERPROFILE%\.claude\editar-video-env\Scripts\pip install faster-whisper numpy pillow` |
 
 A partir de aquí `<python>` es `~/.claude/editar-video-env/bin/python` (Mac) o
 `%USERPROFILE%\.claude\editar-video-env\Scripts\python.exe` (Windows), y `<skill>` la carpeta de esta skill.
-Vuelve a lanzar `comprobar.py` hasta que salga todo `OK`. La primera transcripción descarga el modelo de
+Vuelve a lanzar `comprobar.py` hasta que salga todo `OK`. (El ffmpeg de Homebrew viene sin libass: no pasa nada,
+`subtitulos.py` lo detecta y dibuja los subtítulos con Pillow.) La primera transcripción descarga el modelo de
 Whisper (≈ 1,5 GB, una sola vez).
 
 ### 2 · Transcribir
@@ -189,7 +190,7 @@ que has visto en una tabla antes de guardarlo y anota el reel en «Referencias q
   pondrían encima. Pide el original sin editar.
 - **Vídeo del móvil grabado en vertical** que sale tumbado: los scripts leen el giro guardado en el archivo; si aun así sale
   mal, pide el archivo original pasado por cable o por la nube (al reenviarlo por WhatsApp se pierden esos datos).
-- **No hay música**: esta skill no pone música. Si el agente la quiere, que sea con licencia (la biblioteca de audio
+- **No hay música ni efectos**: esta skill no los pone; para eso está `video-premium`. La música, siempre con licencia (la biblioteca de audio
   de Instagram o TikTok al publicar, o una de pago); nunca una canción descargada de YouTube.
 
 ## En la app de Claude (sin terminal)
