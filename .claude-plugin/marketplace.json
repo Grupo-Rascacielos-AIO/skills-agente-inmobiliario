@@ -10,7 +10,7 @@
       "displayName": "Agente inmobiliario (pack completo)",
       "source": "./",
       "description": "Todas las skills del repositorio en un solo plugin. La opción recomendada.",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "category": "inmobiliaria",
       "tags": [
         "inmobiliaria",
@@ -126,8 +126,8 @@
       "skills": [
         "./skills/editar-video"
       ],
-      "description": "Quita silencios, fallos y coletillas de tus vídeos a cámara, pone subtítulos con tu marca y saca reels verticales de un vídeo largo.",
-      "version": "1.1.0",
+      "description": "Quita silencios, fallos y coletillas de tus vídeos a cámara, pone subtítulos con tu marca y saca reels verticales de un vídeo largo. Los anuncios, en 9:16, 4:5 y 16:9.",
+      "version": "1.2.0",
       "category": "inmobiliaria"
     },
     {

@@ -20,6 +20,7 @@ transcripción y decides qué se queda, como haría un editor. El agente solo di
 | `scripts/silencios.py` | `cortes.json` (lo que decides conservar) → `cortes-final.json`: afina los bordes con el volumen del audio para no comerse sílabas y acorta las pausas largas. |
 | `scripts/montar.py` | `cortes-final.json` → vídeo montado MP4 (H.264 + AAC) sin desfase de voz. `--prueba 30` para la prueba. |
 | `scripts/subtitulos.py` | Vídeo montado → vídeo con subtítulos quemados (+ `.srt` y `.ass`). |
+| `scripts/formatos.py` | Vídeo montado → el anuncio en 9:16, 4:5 y 16:9, cada uno con sus subtítulos en su sitio. |
 | `scripts/fotogramas.py` | Saca fotogramas para mirarlos con `Read` (revisar subtítulos o copiar el estilo de un reel). |
 | `scripts/comun.py` | Funciones compartidas. No se usa solo. |
 | `plantilla-estilo-video.md` | Plantilla de `~/.claude/mi-estilo-video.md`, el archivo donde se guarda el estilo del agente. |
@@ -138,6 +139,21 @@ Google Fonts (repositorio público `google/fonts`, carpeta `ofl/<nombre-en-minú
 `edicion-<nombre>/fuentes/`: el script la usa sola. `--solo-archivo` crea el `.srt` y el `.ass` sin grabar vídeo,
 para revisar el texto. Las palabras que Whisper escribe mal se arreglan en `correcciones` del estilo
 (`Cloud=Claude; ideal ista=Idealista`) y se vuelve a lanzar solo `subtitulos.py`.
+
+### 5 bis · Si es un anuncio para Meta: los tres formatos
+Cuando diga «es un anuncio», «para Meta», «los tres formatos», «el 4:5» o «el horizontal», en vez de `subtitulos.py` usa:
+```
+<python> <skill>/scripts/formatos.py edicion-<nombre>/montado.mp4 --titular "<frase corta>"
+```
+Parte de `montado.mp4` (sin subtítulos) y deja `anuncio-9x16.mp4`, `anuncio-4x5.mp4` y `anuncio-16x9.mp4` (o el nombre puesto en `"salida"`).
+- Grabado en vertical: el 9:16 sale tal cual, el 4:5 quita un poco de arriba y de abajo y el 16:9 va a pantalla
+  dividida (texto animado a la izquierda sobre el color de su marca, la persona a la derecha).
+- Grabado en horizontal: el 16:9 sale entero y los otros dos se recortan alrededor de `--centro-x` (mejor en 4K).
+- `--titular` es opcional: una frase de 3 a 7 palabras, distinta de lo que dice al empezar. Propónsela y que la apruebe.
+- Saca un fotograma de cada formato con `fotogramas.py` y míralos: que el titular y los subtítulos no tapen la cara y
+  que no se corte la cabeza. Si pasa, ajusta `--centro-y` (más bajo = se ve más la parte de arriba) o quita el titular.
+- **Varios ganchos con el mismo cuerpo:** un `cortes-a.json`, `cortes-b.json`… con su propio gancho y los mismos tramos de
+  cuerpo y cierre, y `"salida"` con el nombre del anuncio (`herencia-a.mp4`, `herencia-b.mp4`). Pasa los tres pasos a cada uno.
 
 ### 6 · Reels desde un vídeo largo («sácame 10 clips de la clase»)
 1. Lee `texto.txt` entero y propón **N clips** en una tabla: número, título de 5-8 palabras, de qué a qué minuto,
