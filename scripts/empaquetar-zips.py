@@ -4,7 +4,7 @@
 La app exige description <= 200 caracteres, así que aquí va una versión corta;
 en el repo (Claude Code) se queda la larga con todos los disparadores.
 """
-import pathlib, re, zipfile
+import json, pathlib, re, zipfile
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CORTAS = {
@@ -32,7 +32,9 @@ for nombre, corta in CORTAS.items():
     assert len(corta) <= 200, (nombre, len(corta))
     carpeta = RAIZ / "skills" / nombre
     skill = (carpeta / "SKILL.md").read_text()
-    skill = re.sub(r"^description:.*$", "description: " + corta, skill, count=1, flags=re.M)
+    # Entre comillas: una descripción con «: » sin ellas no es YAML válido
+    linea = "description: " + json.dumps(corta, ensure_ascii=False)
+    skill = re.sub(r"^description:.*$", lambda _: linea, skill, count=1, flags=re.M)
     with zipfile.ZipFile(salida / f"{nombre}.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(carpeta.rglob("*")):
             if f.is_dir() or FUERA & set(f.relative_to(carpeta).parts):
