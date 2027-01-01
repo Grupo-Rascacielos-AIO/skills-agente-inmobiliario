@@ -162,6 +162,8 @@ Cuando el agente tenga un vídeo hablando a cámara (o la skill `editar-video` h
 
 **Con la skill `editar-video`**: poner las tomas **antes de quemar los subtítulos** (si no, la toma tapa los
 subtítulos). Orden: quitar silencios → transcribir el vídeo cortado → poner tomas → subtítulos → reels.
+`poner-tomas.py` copia el `montado.palabras.json` al lado del vídeo nuevo, así que los subtítulos se ponen directamente
+sobre `montado-con-tomas.mp4` con el `subtitulos.py` de `editar-video`.
 
 ## Reglas
 - **Nunca borrar nada.** Ni duplicados, ni inservibles, ni carpetas con archivos. Lo dudoso va a `_revisar/`.
