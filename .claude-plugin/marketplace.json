@@ -10,7 +10,7 @@
       "displayName": "Agente inmobiliario (pack completo)",
       "source": "./",
       "description": "Todas las skills del repositorio en un solo plugin. La opción recomendada.",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "category": "inmobiliaria",
       "tags": [
         "inmobiliaria",
@@ -116,8 +116,8 @@
       "skills": [
         "./skills/embudo-completo"
       ],
-      "description": "Monta tu embudo de captación de propietarios entero, de la idea a la campaña de Meta: brief, anuncios, landing en zip para la RIC, guion del vídeo, WhatsApp y seguimiento, emails y presentación de la videollamada, con una conversación por pieza.",
-      "version": "1.0.2",
+      "description": "Monta tu embudo de captación de propietarios entero, de la idea a la campaña de Meta: brief, anuncios, landing en zip lista para publicar, guion del vídeo, WhatsApp y seguimiento, emails y presentación de la videollamada, con una conversación por pieza.",
+      "version": "1.1.0",
       "category": "inmobiliaria"
     },
     {
@@ -137,7 +137,7 @@
         "./skills/tomas-de-recurso"
       ],
       "description": "Revisa tus vídeos del ordenador o del Drive, los etiqueta y los ordena sin borrar nada, y pone la mejor toma de recurso encima de tus vídeos.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "inmobiliaria"
     },
     {

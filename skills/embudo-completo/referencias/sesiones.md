@@ -1,7 +1,7 @@
 # Una conversación por pieza
 
 ## Por qué
-Cada pieza es un trabajo entero (los anuncios solos son copys, guiones, diseños y PNG). En una sola conversación larga, Claude acaba olvidando lo del principio y mezclando. Con el `BRIEF.md` como única fuente y una conversación por pieza, cada una trabaja con la cabeza limpia y todas dicen lo mismo. Es lo que hizo Guille en la clase: un brief y seis conversaciones a la vez.
+Cada pieza es un trabajo entero (los anuncios solos son copys, guiones, diseños y PNG). En una sola conversación larga, Claude acaba olvidando lo del principio y mezclando. Con el `BRIEF.md` como única fuente y una conversación por pieza, cada una trabaja con la cabeza limpia y todas dicen lo mismo. El ejemplo se hizo así: un brief y seis conversaciones a la vez.
 
 ## Con Claude Code
 
@@ -27,7 +27,7 @@ Usa la skill embudo-completo. Haz la pieza VÍDEO DE LA LANDING (el guion) del e
 ```
 
 ```
-Usa la skill embudo-completo. Haz la pieza LANDING del embudo que está en <carpeta>. Lee antes BRIEF.md y, si existe, video-landing/NOTAS.md. Guarda todo en <carpeta>/landing/, deja el zip listo para «Subir .zip» en la RIC y apunta en landing/NOTAS.md lo que falte.
+Usa la skill embudo-completo. Haz la pieza LANDING del embudo que está en <carpeta>. Lee antes BRIEF.md y, si existe, video-landing/NOTAS.md. Guarda todo en <carpeta>/landing/, deja el zip listo para publicar y apunta en landing/NOTAS.md lo que falte.
 ```
 
 ```

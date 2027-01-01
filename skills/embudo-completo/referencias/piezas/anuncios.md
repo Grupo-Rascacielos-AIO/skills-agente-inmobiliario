@@ -22,7 +22,7 @@ Cada copy:
 
 Nunca «¿Cuánto vale tu casa?» a secas: trae curiosos. Siempre con lo que se lleva además de la cifra (el plan, la estrategia, el informe…).
 
-**Ejemplo real (copy A de la clase, sin las cifras de la agencia):**
+**Ejemplo real (copy A, sin las cifras de la agencia):**
 > ¿Vas a vender tu casa? Antes de ponerle precio, piensa en esto.
 >
 > La misma casa se puede vender por precios muy distintos. Depende de cómo la lances.
@@ -51,14 +51,14 @@ Si no va a grabar, sáltalo y dilo: los diseños en foto bastan para empezar.
 
 Cada idea es otra composición y otro tipo de imagen, no el mismo diseño con otro texto. Para cada una: la imagen, el texto que va encima (gancho, línea de apoyo, botón dibujado), cómo se coloca en 4:5 y en 9:16 y con qué copy va.
 
-Las cinco de la plantilla [plantillas/anuncios/disenos.html](../../plantillas/anuncios/disenos.html) (las de la clase, adaptables a cualquier ángulo):
-1. **La pregunta tachada** (solo tipografía): la pregunta de siempre tachada y debajo, más grande, la buena. La favorita de Guille y la más barata.
+Las cinco de la plantilla [plantillas/anuncios/disenos.html](../../plantillas/anuncios/disenos.html) (adaptables a cualquier ángulo):
+1. **La pregunta tachada** (solo tipografía): la pregunta de siempre tachada y debajo, más grande, la buena. La más barata de hacer.
 2. **Caja de gancho con la foto del agente**: el agente grande, de cintura para arriba, y el gancho en una caja.
 3. **Foto partida**: la misma foto en dos mitades, apagada (lo de siempre) y cálida (lo tuyo), con etiquetas.
 4. **Las piezas desplegadas**: un móvil con la web de una casa y alrededor las piezas del método con rótulos.
 5. **Lista de pasos**: el método en 3-4 pasos numerados, grande.
 
-En la clase se descartó una conversación de WhatsApp dibujada («no funciona»). El anuncio que enseña la landing en el móvil se rehízo cuando la landing ya tenía el vídeo: no publiques una captura con «Vídeo en preparación».
+Evita la conversación de WhatsApp dibujada: en el ejemplo se probó y se descartó porque no funcionaba. Y si un anuncio enseña la landing en el móvil, hazlo cuando la landing ya tenga el vídeo: no publiques una captura con «Vídeo en preparación».
 
 Reglas de diseño:
 - Lo más grande es el gancho, no el logo. Sin barra de marca arriba.
@@ -77,7 +77,7 @@ En la app de Claude, sin terminal: entrega `disenos.html` relleno y que el agent
 
 ## 5 · Campaña y UTM
 
-- **Nombre de campaña:** `<EMBUDO> - <ZONA> - VIVIENDA` (lo que propone la RIC). `<EMBUDO>` es donde se crea el lead: `VALORADOR` en los embudos 2 y 4 (en el 4 el lead nace en el valorador, como en la clase: `VALORADOR - ESPAÑA - VIVIENDA`), `FORMULARIO` en el 1 y `REGISTRO` en el 3. Ejemplo: `VALORADOR - SEVILLA - VIVIENDA`.
+- **Nombre de campaña:** `<EMBUDO> - <ZONA> - VIVIENDA`. `<EMBUDO>` es donde se crea el lead: `VALORADOR` en los embudos 2 y 4 (en el 4 el lead nace en el valorador, como en el ejemplo: `VALORADOR - ESPAÑA - VIVIENDA`), `FORMULARIO` en el 1 y `REGISTRO` en el 3. Ejemplo: `VALORADOR - SEVILLA - VIVIENDA`.
 - **Conjunto:** `<Zona> · Todos los anuncios` (uno solo con todos los anuncios para empezar).
 - **Anuncios:** `<copy>-<pieza>`: `A-FOTO1`, `B-FOTO2`, `C-VIDEO-C`. Cada anuncio lleva los dos formatos dentro (4:5 para el feed y 9:16 para historias y reels, con «personalizar por ubicación»).
 - **Objetivo:** clientes potenciales · conversión en «Sitio web» · evento Lead.

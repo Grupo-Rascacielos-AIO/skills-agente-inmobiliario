@@ -8,7 +8,7 @@ Propón entre 2 y 4, cada uno de una familia distinta:
 
 | Familia | Idea | Ejemplo |
 |---|---|---|
-| **Darle la vuelta a lo de siempre** | Lo que todos ofrecen, pero como primer paso de algo mejor | «Empieza por valorar tu casa»: la valoración es el primer paso de un plan para venderla al precio más alto (el de la clase) |
+| **Darle la vuelta a lo de siempre** | Lo que todos ofrecen, pero como primer paso de algo mejor | «Empieza por valorar tu casa»: la valoración es el primer paso de un plan para venderla al precio más alto (el del ejemplo) |
 | **El error caro** | Lo que hace casi todo el mundo y le cuesta dinero o tiempo | «Los errores que dejan un piso meses en el portal» |
 | **La herida** | Al que ya está en venta y no vende | «¿Te han dicho que bajes el precio? Antes, un plan» |
 | **El método** | Cómo trabaja el agente, contado como un sistema con nombre | «Así se lanza una casa: tour, plano 3D, web propia y publicidad a compradores» |
@@ -28,7 +28,7 @@ Evita: promesas de plazo o precio garantizado, «gratis» como gancho principal,
 
 ## Plantilla del BRIEF.md
 
-Rellénala entera. Lo que no se sepa va como `[HUECO: …]`. Es el único documento que leen todas las conversaciones: si algo no está aquí, cada pieza lo inventará distinto (en la clase pasó: WhatsApp supuso 5 emails y la sesión de emails hizo 7; la videollamada dijo «+1.500 agentes» y el resto «más de 1000»).
+Rellénala entera. Lo que no se sepa va como `[HUECO: …]`. Es el único documento que leen todas las conversaciones: si algo no está aquí, cada pieza lo inventará distinto (en el ejemplo pasó: WhatsApp supuso 5 emails y la conversación de emails hizo 7; la videollamada decía una cifra y el resto de piezas, otra).
 
 ```markdown
 # Embudo «<nombre del ángulo>» · <nombre del agente> · <fecha>
@@ -73,7 +73,7 @@ No se usa ninguna más. Lo que haga falta y no esté aquí va como [HUECO].
 - Se corta al contestar, hablar con él o agendar.
 
 ## Datos técnicos
-- Valorador / formulario: <dirección en tuinmo.es o [HUECO]>
+- Valorador / formulario: <dirección o [HUECO]> · Los contactos llegan a: <su CRM, su email… o [HUECO]>
 - Landing: <dirección o [HUECO]> · Píxel: <id o [HUECO]>
 - Campaña: <EMBUDO - ZONA - VIVIENDA>
 - UTM: utm_source=meta&utm_medium=paid&utm_campaign={{campaign.id}}&utm_term={{adset.id}}&utm_content={{ad.id}}
@@ -82,13 +82,13 @@ No se usa ninguna más. Lo que haga falta y no esté aquí va como [HUECO].
 - No inventar cifras, casos ni testimonios. Nunca «asesor inmobiliario».
 - La valoración nunca por escrito: se enseña en la videollamada con el plan.
 - Emails: asuntos sin cifras ni €, versión en texto plano.
-- Landing: en el móvil, primera pantalla = promesa + subpromesa + botón, nada encima. Se sube en zip con index.html en la raíz.
+- Landing: en el móvil, primera pantalla = promesa + subpromesa + botón, nada encima. Se entrega en zip con index.html en la raíz.
 - Escritura hablada, frases cortas, sin coletillas.
 ```
 
-## Ejemplo: el brief de la clase (16-dic-2026, resumido)
+## El ejemplo: un brief real (resumido)
 
-Úsalo para ver el nivel de detalle, no para copiarlo: las cifras eran de esa agencia.
+Úsalo para ver el nivel de detalle, no para copiarlo: las cifras eran de esa agencia y aquí no salen.
 
 > **Embudo «Empieza por valorar tu casa»**
 > **El ángulo: darle la vuelta al valorador.** Normalmente el anuncio dice «valora tu casa aquí» y trae curiosos. Aquí la valoración es el **primer paso de un plan para vender**.
@@ -98,6 +98,6 @@ No se usa ninguna más. Lo que haga falta y no esté aquí va como [HUECO].
 > - Llamada a la acción: «Empieza por valorar tu casa».
 > - Enemigo: el sistema tradicional (portal, cartel, esperar y bajar el precio).
 >
-> **El recorrido:** anuncio (clientes potenciales, Sitio web, Lead) → landing corta con titular, vídeo y botón, sin formulario → valorador de la RIC → «Solicitud recibida» con «te llamamos» y WhatsApp con el mensaje escrito → vídeo corto por WhatsApp, emails, llamada y videollamada (plan de venta y exclusiva).
+> **El recorrido:** anuncio (clientes potenciales, Sitio web, Lead) → landing corta con titular, vídeo y botón, sin formulario → valorador → «Solicitud recibida» con «te llamamos» y WhatsApp con el mensaje escrito → vídeo corto por WhatsApp, emails, llamada y videollamada (plan de venta y exclusiva).
 >
 > **Cifras:** solo las dos que la agencia ya tenía publicadas en su web. Ni una más.

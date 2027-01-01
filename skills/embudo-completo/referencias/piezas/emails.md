@@ -16,9 +16,9 @@ Entrega en `emails/`: `secuencia.md`.
 - **Se corta** en cuanto agenda, hablas con él o contesta.
 
 ## Los días: los del brief
-Ejemplo de la clase (7 emails, 14 días):
+Los del ejemplo (7 emails, 14 días):
 
-| # | Cuándo | Para qué | Llamada a la acción | Asunto de la clase |
+| # | Cuándo | Para qué | Llamada a la acción | Asunto del ejemplo |
 |---|---|---|---|---|
 | 1 | Minuto 0 | Confirmación: qué pasa ahora (llamada corta → videollamada con la valoración y el plan) | Escribir por WhatsApp | Tu valoración está en marcha, [Nombre] |
 | 2 | Día 1, 9:30 | La idea del ángulo contada como historia | Contestar con una línea («¿tienes prisa o margen?») | Dos pisos iguales, dos precios distintos |
@@ -30,7 +30,7 @@ Ejemplo de la clase (7 emails, 14 días):
 
 Si el lead contesta «Saber» en el 4, solo se le manda el 7.
 
-## Ejemplo real (email 1 de la clase, con huecos)
+## Ejemplo real (email 1, con huecos)
 
 > **Asunto:** Tu valoración está en marcha, [Nombre]
 > **Preheader:** Te cuento qué pasa ahora y cómo ir más rápido.
@@ -55,5 +55,6 @@ Si el lead contesta «Saber» en el 4, solo se le manda el 7.
 > PD: La llamada vendrá de un número que no tienes guardado. Si no puedes cogerla, escríbeme por WhatsApp y te llamo cuando te venga bien.
 
 ## Dónde se monta
-- **RIC:** si tiene Correos / Secuencias activo, ahí (el pie legal y la baja los pone la RIC). Si no lo tiene todavía, la secuencia queda escrita y se manda a mano o desde su herramienta de email.
+- En su CRM o en su herramienta de email, como secuencia programada por días. Si no tiene, la secuencia queda escrita y se manda a mano siguiendo el calendario.
+- Cada email lleva su pie legal y un enlace para darse de baja (casi todas las herramientas lo ponen solas: compruébalo).
 - Antes de enviar: el dominio del remitente verificado y nunca a correos que ya rebotaron.
